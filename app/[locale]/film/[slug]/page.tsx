@@ -4,7 +4,14 @@ import { notFound } from 'next/navigation';
 import { ArrowLeft, Film } from 'lucide-react';
 import { isLocale, getTranslator, Locale } from '@/lib/i18n';
 import { getMovieBySlug, getRelatedMovies } from '@/lib/catalog';
-import { formatYears } from '@/lib/format';
+import {
+  formatAuthor,
+  formatRange,
+  formatRightsPeriod,
+  formatYears,
+  translateCountry,
+  translateLanguage,
+} from '@/lib/format';
 import { AddToCartButton } from '@/components/features/movies/AddToCartButton';
 import { StillsGallery } from '@/components/features/movies/StillsGallery';
 import { MovieCard } from '@/components/features/movies/MovieCard';
@@ -43,21 +50,20 @@ export default async function FilmPage({ params }: FilmPageProps) {
       ? movie.description[locale] || movie.description.ru
       : movie.description;
 
-  const country =
+  const country = (
     Array.isArray(movie.countries) && movie.countries.length > 0
-      ? movie.countries.join(', ')
-      : ((movie as any).country || 'Россия');
+      ? movie.countries
+      : [(movie as any).country || 'Россия']
+  ).map((c: string) => translateCountry(c, locale)).join(', ');
 
   const episodeDuration =
     typeof movie.episodeDuration === 'object' && movie.episodeDuration !== null
-      ? (movie.episodeDuration.min === movie.episodeDuration.max
-          ? `${movie.episodeDuration.max} мин`
-          : `${movie.episodeDuration.min}-${movie.episodeDuration.max} мин`)
+      ? formatRange(movie.episodeDuration, locale)
       : (movie.episodeDuration || '—');
 
   const totalDuration =
     movie.totalDurationMinutes
-      ? `${movie.totalDurationMinutes} мин`
+      ? formatRange({ min: movie.totalDurationMinutes, max: movie.totalDurationMinutes }, locale)
       : ((movie as any).duration || '—');
 
   const quality =
@@ -65,12 +71,13 @@ export default async function FilmPage({ params }: FilmPageProps) {
       ? movie.qualities.join(' / ')
       : ((movie as any).quality || 'Full HD');
 
-  const language =
+  const language = (
     Array.isArray(movie.languages) && movie.languages.length > 0
-      ? movie.languages.join(', ')
-      : ((movie as any).audioLang || (movie as any).language || 'Русский');
+      ? movie.languages
+      : [(movie as any).audioLang || (movie as any).language || 'Русский']
+  ).map((l: string) => translateLanguage(l, locale)).join(', ');
 
-  const territory = movie.distributionTerritory || (movie as any).territory || 'Весь мир';
+  const territory = translateCountry(movie.distributionTerritory || (movie as any).territory || 'Весь мир', locale);
 
   const trailerObj: Trailer =
     typeof movie.trailer === 'object' && movie.trailer !== null
@@ -82,18 +89,18 @@ export default async function FilmPage({ params }: FilmPageProps) {
 
   // Таблица характеристик с безопасной фильтрацией незаполненных полей
   const metadataItems = [
-    ...((movie as any).catalogId ? [{ label: t('film.catalogId', 'Шифр в каталоге'), value: (movie as any).catalogId }] : []),
     { label: t('film.episodes', 'Серии'), value: movie.episodes },
     { label: t('film.episodeDuration', 'Хрон серии'), value: episodeDuration },
     { label: t('film.totalDuration', 'Общий хрон'), value: movie.duration || totalDuration },
     { label: t('film.quality', 'Качество'), value: quality },
     { label: t('film.country', 'Страна'), value: country },
     { label: t('film.language', 'Язык'), value: language },
-    { label: t('film.author', 'Автор / Студия'), value: (movie as any).author || 'UTV Media' },
+    { label: t('film.author', 'Автор / Студия'), value: formatAuthor((movie as any).author || 'UTV Media', locale) },
     { label: t('film.ageRating', 'Возрастной рейтинг'), value: movie.ageRating },
-    { label: t('film.territory', 'Территория'), value: territory },
     { label: t('film.year', 'Год'), value: (movie as any).yearRange || formatYears(movie) },
-    ...(movie.rightsPeriod ? [{ label: t('film.rightsPeriod', 'Срок прав'), value: movie.rightsPeriod }] : []),
+    ...(movie.rightsPeriod ? [{ label: t('film.rightsPeriod', 'Срок прав'), value: formatRightsPeriod(movie.rightsPeriod, locale) }] : []),
+    // Длинная подпись не помещается в половину ширины — строка идёт последней и на всю ширину
+    { label: t('film.territory', 'Территория распространения'), value: territory, wide: true },
   ].filter((item) => item.value != null && String(item.value).trim() !== '');
 
   return (
@@ -149,11 +156,15 @@ export default async function FilmPage({ params }: FilmPageProps) {
 
             {/* Таблица метаданных с увеличенным кеглем */}
             <div className="mt-8 border-t border-slate-100 pt-6">
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-3.5 text-sm">
+              {/* На lg правая колонка узкая — две колонки там не помещаются, поэтому одна */}
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2 gap-x-8 gap-y-3.5 text-sm">
                 {metadataItems.map((item, idx) => (
-                  <div key={idx} className="flex items-center justify-between border-b border-slate-50 pb-2">
-                    <span className="text-slate-500 font-medium">{item.label}</span>
-                    <span className="font-semibold text-slate-900 text-right ml-4">
+                  <div
+                    key={idx}
+                    className={`flex items-baseline justify-between gap-4 border-b border-slate-50 pb-2 ${item.wide ? 'col-span-full' : ''}`}
+                  >
+                    <span className="whitespace-nowrap text-slate-500 font-medium">{item.label}</span>
+                    <span className="font-semibold text-slate-900 text-right">
                       {String(item.value)}
                     </span>
                   </div>

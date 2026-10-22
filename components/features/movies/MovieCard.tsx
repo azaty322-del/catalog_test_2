@@ -47,13 +47,6 @@ export function MovieCard({ movie, locale: propLocale, priority: _priority }: Mo
             <Film size={40} />
           </div>
         )}
-
-        {/* Бейдж шифра каталога (A1, B2, etc.) */}
-        {(movie as any).catalogId && (
-          <span className="absolute top-2.5 left-2.5 rounded-lg bg-black/60 backdrop-blur-sm px-2 py-0.5 text-xs font-bold text-white uppercase tracking-wider">
-            {(movie as any).catalogId}
-          </span>
-        )}
       </div>
 
       {/* Название и мета-информация с увеличенным кеглем */}

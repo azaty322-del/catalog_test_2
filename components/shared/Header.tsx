@@ -73,7 +73,7 @@ export function Header({ locale, categories }: HeaderProps) {
               className="h-8 w-auto object-contain"
             />
             <span className="text-lg font-bold tracking-tight text-slate-900">
-              Каталог контента
+              {locale === 'en' ? 'Content Catalog' : 'Каталог контента'}
             </span>
           </Link>
 
@@ -170,7 +170,7 @@ export function Header({ locale, categories }: HeaderProps) {
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Поиск по названию или тегу..."
+              placeholder={locale === 'en' ? 'Search by title or tag...' : 'Поиск по названию или тегу...'}
               className="w-full rounded-full border border-slate-200 bg-white py-2 pl-9 pr-4 text-xs text-slate-800 placeholder-slate-400 outline-none transition-all focus:border-[#ff5a1f] focus:ring-1 focus:ring-[#ff5a1f]"
             />
           </form>
@@ -179,7 +179,7 @@ export function Header({ locale, categories }: HeaderProps) {
           <Link
             href={`/${locale}/cart`}
             className="relative flex h-10 w-10 items-center justify-center rounded-full border border-slate-200 bg-white text-slate-700 hover:border-[#ff5a1f] hover:text-[#ff5a1f] hover:bg-orange-50/50 transition-all"
-            title="Корзина"
+            title={locale === 'en' ? 'Cart' : 'Корзина'}
           >
             <ShoppingCart size={18} />
             {cartCount > 0 && (
@@ -193,7 +193,7 @@ export function Header({ locale, categories }: HeaderProps) {
           <Link
             href={`/${locale}/account`}
             className="flex h-10 w-10 items-center justify-center overflow-hidden rounded-full border border-slate-200 bg-slate-100 hover:ring-2 hover:ring-orange-400 transition-all"
-            title="Личный кабинет"
+            title={locale === 'en' ? 'Account' : 'Личный кабинет'}
           >
             <User size={18} className="text-slate-600" />
           </Link>

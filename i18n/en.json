@@ -69,7 +69,7 @@
   "film.language": "Audio track",
   "film.author": "Rights holder",
   "film.ageRating": "Age rating",
-  "film.territory": "Territory",
+  "film.territory": "Distribution territory",
   "film.year": "Production year",
   "film.openTrailer": "Watch Trailer",
   "film.watchTrailer": "Watch Trailer",
@@ -79,6 +79,7 @@
   "film.stills": "Movie Stills",
   "film.related": "Related Films",
   "film.description": "Description",
+  "film.back": "Back to catalog",
   "film.specs": "Specifications",
   "cart.title": "My Cart",
   "cart.empty": "Your cart is empty",
@@ -128,7 +129,7 @@
   "footer.legal": "Legal Information",
   "footer.privacy": "Privacy Policy",
   "footer.terms": "Terms of Service",
-  "footer.desc": "Modern ecosystem for high-quality documentary and educational content. Explore the world with us.",
+  "footer.about": "Modern ecosystem for high-quality documentary and educational content. Explore the world with us.",
   "footer.rights": "All rights reserved.",
-  "footer.city": "Moscow, Russia"
+  "footer.city": "Ufa, Russia"
 }

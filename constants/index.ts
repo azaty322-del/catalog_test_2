@@ -1,8 +1,8 @@
 import type { Locale } from '@/types/catalog';
 
 export const SITE = {
-  email: 'info@videoteka.ru',
-  phone: '+7 (495) 123-45-67',
+  email: 'export@ufanet.ru',
+  phone: '+7 (347) 292-77-55',
 } as const;
 
 /**

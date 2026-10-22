@@ -22,7 +22,7 @@ const COMPREHENSIVE_RU_MAP: Record<string, string> = {
   'film.language': 'Язык',
   'film.author': 'Правообладатель',
   'film.ageRating': 'Возрастной рейтинг',
-  'film.territory': 'Территория',
+  'film.territory': 'Территория распространения',
   'film.year': 'Год',
   'film.inCart': 'В корзине',
   'film.addToCart': 'В корзину',

@@ -2,7 +2,6 @@
 
 import React, { useState, useEffect, useCallback } from 'react';
 import { X, ChevronLeft, ChevronRight } from 'lucide-react';
-import { useI18n } from '@/providers/I18nProvider';
 
 interface StillsGalleryProps {
   stills: string[];
@@ -10,7 +9,6 @@ interface StillsGalleryProps {
 }
 
 export function StillsGallery({ stills, movieTitle = '' }: StillsGalleryProps) {
-  const { t } = useI18n();
   const [currentIndex, setCurrentIndex] = useState<number | null>(null);
 
   const isOpen = currentIndex !== null;
@@ -54,10 +52,6 @@ export function StillsGallery({ stills, movieTitle = '' }: StillsGalleryProps) {
 
   return (
     <section className="space-y-4">
-      <h3 className="text-xl font-bold text-slate-900">
-        {t('film.stills') || 'Кадры из тайтла'}
-      </h3>
-
       {/* Сетка превью кадров */}
       <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4">
         {stills.map((src, index) => (

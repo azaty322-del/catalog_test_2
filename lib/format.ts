@@ -12,7 +12,10 @@ const COUNTRY_TRANSLATIONS: Record<string, string> = {
   'Китай': 'China',
   'Япония': 'Japan',
   'Канада': 'Canada',
+  'Сербия': 'Serbia',
   'Весь мир': 'Worldwide',
+  'Съемки со всего мира': 'Filmed worldwide',
+  'Съёмки со всего мира': 'Filmed worldwide',
   'СНГ': 'CIS',
   'СНГ, страны Балтии': 'CIS, Baltic States',
   'Россия и СНГ': 'Russia & CIS',
@@ -40,6 +43,23 @@ export function translateLanguage(lang?: string | null, locale: Locale = 'ru'): 
     return LANG_TRANSLATIONS[lang] || lang;
   }
   return lang;
+}
+
+const TRANSLIT: Record<string, string> = {
+  а: 'a', б: 'b', в: 'v', г: 'g', д: 'd', е: 'e', ё: 'e', ж: 'zh', з: 'z', и: 'i', й: 'y',
+  к: 'k', л: 'l', м: 'm', н: 'n', о: 'o', п: 'p', р: 'r', с: 's', т: 't', у: 'u', ф: 'f',
+  х: 'kh', ц: 'ts', ч: 'ch', ш: 'sh', щ: 'shch', ъ: '', ы: 'y', ь: '', э: 'e', ю: 'yu', я: 'ya',
+};
+
+// ponytail: авторы в БД только на русском, для EN транслитерируем имена.
+// Русские названия студий тоже станут транслитом — нужен перевод, заводить колонку authorEn.
+export function formatAuthor(author?: string | null, locale: Locale = 'ru'): string {
+  if (!author) return '';
+  if (locale !== 'en') return author;
+  return author.replace(/[а-яё]/gi, (ch) => {
+    const lat = TRANSLIT[ch.toLowerCase()];
+    return ch === ch.toLowerCase() ? lat : lat.charAt(0).toUpperCase() + lat.slice(1);
+  });
 }
 
 export function formatRightsPeriod(period?: string | null, locale: Locale = 'ru'): string {
