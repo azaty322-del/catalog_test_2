@@ -161,15 +161,17 @@ export function AuthCard({ mode }: { mode: Mode }) {
           </Button>
         </form>
 
-        {isRegister && (
-          <p className="mt-4 text-center text-caption text-ink-muted">
-            {t('auth.consent')}{' '}
-            <Link href={routes.privacy(locale)} className="text-primary underline underline-offset-2">
-              {t('auth.privacyLink')}
-            </Link>
-            .
-          </p>
-        )}
+        <p className="mt-5 border-t border-gray-100 pt-4 text-center text-caption leading-relaxed text-ink-muted">
+          Нажимая на кнопку, вы даёте согласие на обработку своих персональных данных в соответствии с{' '}
+          <Link
+            href={routes.privacy(locale)}
+            target='_blank'
+            className="text-primary underline underline-offset-2 transition-colors hover:text-primary-hover focus-visible:rounded focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+          >
+            Политикой в отношении обработки персональных данных
+          </Link>
+          .
+        </p>
       </div>
     </div>
   );

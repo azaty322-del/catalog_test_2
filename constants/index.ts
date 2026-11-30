@@ -19,7 +19,7 @@ export const routes = {
   account: (locale: Locale) => `/${locale}/account`,
   admin: (locale: Locale) => `/${locale}/admin`,
   forbidden: (locale: Locale) => `/${locale}/403`,
-  privacy: (locale: Locale) => `/${locale}/privacy`,
+  privacy: (locale: Locale) => `/politic/БИС_Политика_2025.pdf`,
   terms: (locale: Locale) => `/${locale}/terms`,
 } as const;
 
