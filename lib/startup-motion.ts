@@ -1,7 +1,7 @@
 const ease = 'easeInOut' as const;
 
 export const startupMotion = {
-  screen: { duration: 3, times: [0, 0.88, 1] },
+  screen: { duration: 4, times: [0, 0.91, 1] },
   frame: { duration: 1.21, delay: 0.22, ease },
   logo: {
     opacity: { duration: 0.76, delay: 0.06, ease },
