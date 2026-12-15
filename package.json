@@ -3,10 +3,10 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "predev": "npm run optimize:images",
+    "predev": "node lib/optimize-images.mjs --background",
     "dev": "next dev",
     "build": "next build",
-    "prestart": "npm run optimize:images",
+    "prestart": "node lib/optimize-images.mjs --background",
     "start": "next start",
     "optimize:images": "node lib/optimize-images.mjs",
     "typecheck": "tsc --noEmit",

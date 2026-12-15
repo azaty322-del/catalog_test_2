@@ -32,4 +32,6 @@ Thumbs.db
 /data
 /public/uploads
 /.image-optimization-v1
+/.image-optimization-v1.lock
+/.image-optimization-v1.log
 /docs
