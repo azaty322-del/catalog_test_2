@@ -141,29 +141,45 @@ export async function getMovieBySlug(slug: string): Promise<Movie | null> {
   return m ? fromDb(m) : null;
 }
 
-export async function getRelatedMovies(movie: Movie, limit = 4): Promise<Movie[]> {
+// Выделяем номер сезона из названия, поскольку отдельного поля в каталоге нет.
+function getSeries (title: Movie['title']): { names: string[]; season?: number } {
+  let season: number | undefined;
+  const names = [title.ru, title.en].filter((name): name is string => Boolean(name)).map((name) => {
+    const normalized = name.normalize('NFKC').toLowerCase().replace(/ё/g, 'е').replace(/\s+/g, ' ').trim();
+    const suffix = normalized.match(/(?:^|[\s(,.:–—-])(?:(?:сезон|season)\s*(\d+)|(\d+)(?:[-‑–]?(?:й|ый|ой))?\s+сезон|s(\d+))\s*\)?$/u);
+    if (!suffix) return normalized;
+
+    season ??= Number(suffix[1] ?? suffix[2] ?? suffix[3]);
+    return normalized.slice(0, suffix.index).replace(/[\s(,.:–—-]+$/u, '');
+  });
+
+  return { names: names.filter(Boolean), season };
+}
+
+// Ставим продолжения по порядку, затем заполняем подборку другими тайтлами.
+export async function getRelatedMovies (movie: Movie, limit = 4): Promise<Movie[]> {
   const all = await getAllMovies();
-  const targetCategory = getCategorySlug(
-    (movie as any).category || (movie as any).categoryId || (movie as any).categorySlug
-  );
+  const targetCategory = getCategorySlug(movie.category || movie.categoryId || movie.categorySlug);
+  const series = getSeries(movie.title);
+  const nextSeasons: { movie: Movie; season: number }[] = [];
+  const sameCategory: Movie[] = [];
+  const others: Movie[] = [];
 
-  // Тайтлы из той же категории, исключая текущий
-  const sameCategory = all.filter(
-    (m) =>
-      String(m.id) !== String(movie.id) &&
-      getCategorySlug((m as any).category || (m as any).categoryId || (m as any).categorySlug) === targetCategory
-  );
+  for (const candidate of all) {
+    if (candidate.id === movie.id) continue;
 
-  if (sameCategory.length >= limit) {
-    return sameCategory.slice(0, limit);
+    const candidateSeries = getSeries(candidate.title);
+    const sameSeries = series.names.some((name) => candidateSeries.names.includes(name));
+    if (sameSeries && (series.season !== undefined || candidateSeries.season !== undefined)) {
+      const season = candidateSeries.season ?? 1;
+      if (season > (series.season ?? 1)) nextSeasons.push({ movie: candidate, season });
+      continue;
+    }
+
+    const category = getCategorySlug(candidate.category || candidate.categoryId || candidate.categorySlug);
+    (category === targetCategory ? sameCategory : others).push(candidate);
   }
 
-  // Если в этой категории тайтлов меньше, дополняем остальными тайтлами каталога
-  const others = all.filter(
-    (m) =>
-      String(m.id) !== String(movie.id) &&
-      !sameCategory.some((sc) => String(sc.id) === String(m.id))
-  );
-
-  return [...sameCategory, ...others].slice(0, limit);
+  nextSeasons.sort((left, right) => left.season - right.season);
+  return [...nextSeasons.map((entry) => entry.movie), ...sameCategory, ...others].slice(0, limit);
 }

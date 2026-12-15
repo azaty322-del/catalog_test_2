@@ -8,7 +8,8 @@ import {
 import type { User, Role } from '@/lib/auth/types';
 import { logger } from '@/lib/logger';
 
-export async function POST(req: NextRequest) {
+// Проверяет учётные данные и открывает сессию.
+export const POST = async (req: NextRequest): Promise<Response> => {
   try {
     const { email, password } = await req.json();
 
@@ -76,8 +77,9 @@ export async function POST(req: NextRequest) {
     });
 
     return res;
-  } catch (error: any) {
-    logger.error('AUTH_LOGIN_ERROR', { error: error?.message });
+  } catch (error: unknown) {
+    const message = error instanceof Error ? error.message : undefined;
+    logger.error('AUTH_LOGIN_ERROR', { error: message });
     return NextResponse.json({ ok: false, reason: 'invalid_credentials' }, { status: 500 });
   }
-}
+};

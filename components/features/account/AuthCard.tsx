@@ -10,6 +10,7 @@ import { Tabs } from '@/components/ui/Tabs';
 import { routes } from '@/constants';
 import { useAuth } from '@/providers/AuthProvider';
 import { useI18n } from '@/providers/I18nProvider';
+import styles from './AuthCard.module.css';
 
 type Mode = 'login' | 'register';
 
@@ -79,8 +80,8 @@ export function AuthCard({ mode }: { mode: Mode }) {
   };
 
   return (
-    <div className="container-page flex justify-center py-14">
-      <div className="w-full max-w-[520px] rounded-card bg-white p-8 shadow-card">
+    <div className={styles.container}>
+      <div className={styles.content}>
         <Tabs
           items={[
             { id: 'login', label: t('auth.login') },
@@ -88,17 +89,17 @@ export function AuthCard({ mode }: { mode: Mode }) {
           ]}
           value={mode}
           onChange={(id) => router.push(id === 'login' ? routes.login(locale) : routes.register(locale))}
-          className="-mx-8 mb-7 px-8"
+          className={styles.tabs}
         />
 
-        <h1 className="text-h2">{isRegister ? t('auth.registerTitle') : t('auth.loginTitle')}</h1>
-        <p className="mt-1.5 text-body-sm text-ink-muted">
+        <h1 className={styles.title}>{isRegister ? t('auth.registerTitle') : t('auth.loginTitle')}</h1>
+        <p className={styles.description}>
           {isRegister ? t('auth.registerSubtitle') : t('auth.loginSubtitle')}
         </p>
 
-        {formError && <Alert title={formError} className="mt-5" />}
+        {formError && <Alert title={formError} className={styles.alert} />}
 
-        <form onSubmit={submit} className="mt-6 space-y-4" noValidate>
+        <form onSubmit={submit} className={styles.form} noValidate>
           {isRegister && (
             <Input
               label={t('auth.fullName')}
@@ -109,7 +110,7 @@ export function AuthCard({ mode }: { mode: Mode }) {
             />
           )}
 
-          <div className={isRegister ? 'grid gap-4 sm:grid-cols-2' : undefined}>
+          <div className={isRegister ? styles.itemActive : undefined}>
             <Input
               label={t('auth.email')}
               type="email"
@@ -130,7 +131,7 @@ export function AuthCard({ mode }: { mode: Mode }) {
           </div>
 
           {isRegister && (
-            <div className="grid gap-4 sm:grid-cols-2">
+            <div className={styles.itemActive}>
               <Input
                 label={t('auth.company')}
                 value={fields.company}
@@ -156,17 +157,17 @@ export function AuthCard({ mode }: { mode: Mode }) {
             autoComplete={isRegister ? 'new-password' : 'current-password'}
           />
 
-          <Button type="submit" fullWidth disabled={pending} className="!mt-7">
+          <Button type="submit" fullWidth disabled={pending} className={styles.button}>
             {isRegister ? t('auth.submitRegister') : t('auth.signIn')}
           </Button>
         </form>
 
-        <p className="mt-5 border-t border-gray-100 pt-4 text-center text-caption leading-relaxed text-ink-muted">
+        <p className={styles.description2}>
           Нажимая на кнопку, вы даёте согласие на обработку своих персональных данных в соответствии с{' '}
           <Link
             href={routes.privacy(locale)}
             target='_blank'
-            className="text-primary underline underline-offset-2 transition-colors hover:text-primary-hover focus-visible:rounded focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+            className={styles.link}
           >
             Политикой в отношении обработки персональных данных
           </Link>

@@ -6,6 +6,7 @@ import { switchLocalePath } from '@/constants';
 import { LOCALES } from '@/lib/i18n';
 import { cn } from '@/lib/utils';
 import { useI18n } from '@/providers/I18nProvider';
+import styles from './LocaleSwitcher.module.css';
 
 /**
  * Переключение языка — это навигация на тот же путь с другим сегментом,
@@ -16,15 +17,15 @@ export function LocaleSwitcher() {
   const { locale } = useI18n();
 
   return (
-    <div className="flex items-center gap-1 text-body-sm">
+    <div className={styles.groupLayout}>
       {LOCALES.map((item, index) => (
-        <span key={item} className="flex items-center gap-1">
-          {index > 0 && <span className="text-line">/</span>}
+        <span key={item} className={styles.groupLayout2}>
+          {index > 0 && <span className={styles.content}>/</span>}
           <Link
             href={switchLocalePath(pathname, item)}
             className={cn(
-              'font-semibold uppercase transition-colors',
-              item === locale ? 'text-ink' : 'text-ink-muted hover:text-ink',
+              styles.link,
+              item === locale ? styles.linkActive : styles.linkDefault,
             )}
           >
             {item}

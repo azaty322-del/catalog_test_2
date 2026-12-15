@@ -26,16 +26,19 @@ async function readSettings(): Promise<AppSettings> {
   return { ...DEFAULTS, ...Object.fromEntries(rows.map((r) => [r.key, r.value])) };
 }
 
-export async function GET() {
+// Возвращает настройки приложения.
+export const GET = async (): Promise<Response> => {
   try {
     return NextResponse.json({ settings: await readSettings() });
-  } catch (error: any) {
-    logger.error('SETTINGS_GET_ERROR', { error: error?.message });
+  } catch (error: unknown) {
+    const message = error instanceof Error ? error.message : undefined;
+    logger.error('SETTINGS_GET_ERROR', { error: message });
     return NextResponse.json({ error: 'Ошибка получения настроек' }, { status: 500 });
   }
-}
+};
 
-export async function POST(req: NextRequest) {
+// Обрабатывает изменение настроек или проверку уведомлений.
+export const POST = async (req: NextRequest): Promise<Response> => {
   try {
     const body = await req.json();
 
@@ -95,8 +98,9 @@ export async function POST(req: NextRequest) {
     logger.info('SETTINGS_PRISMA_UPDATED', { updatedKeys: Object.keys(updated) });
 
     return NextResponse.json({ ok: true, settings: updated });
-  } catch (error: any) {
-    logger.error('SETTINGS_UPDATE_ERROR', { error: error?.message });
-    return NextResponse.json({ error: error.message || 'Ошибка сервера' }, { status: 500 });
+  } catch (error: unknown) {
+    const message = error instanceof Error ? error.message : undefined;
+    logger.error('SETTINGS_UPDATE_ERROR', { error: message });
+    return NextResponse.json({ error: message || 'Ошибка сервера' }, { status: 500 });
   }
-}
+};

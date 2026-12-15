@@ -1,6 +1,16 @@
+import util from 'node:util';
 import { prisma } from './prisma';
 
 export type LogLevel = 'INFO' | 'WARN' | 'ERROR' | 'SECURITY';
+
+type TextStyle = Parameters<typeof util.styleText>[0];
+
+const LEVEL_STYLES: Record<LogLevel, TextStyle> = {
+  INFO: 'cyan',
+  WARN: 'yellow',
+  ERROR: 'red',
+  SECURITY: 'magenta',
+};
 
 export interface LogEntry {
   id?: string;
@@ -14,6 +24,12 @@ export interface LogEntry {
 
 // Чувствительные ключи, которые маскируются в логах
 const SENSITIVE_KEYS = ['password', 'token', 'telegramBotToken', 'botToken', 'secret', 'hash'];
+
+// Форматирует вывод в терминале и сохраняет читаемость в версиях Node.js без styleText.
+function formatConsoleText(style: TextStyle | undefined, text: string): string {
+  if (!style || typeof util.styleText !== 'function') return text;
+  return util.styleText(style, text);
+}
 
 /**
  * Очищает объект от паролей и токенов перед записью в лог
@@ -53,7 +69,7 @@ export function emitConsoleNoise() {
     '[SEC-HONEY] Decoy trap active: scan vector 0x' + Math.random().toString(16).substring(2, 6) + ' neutralized',
   ];
   const msg = noiseTypes[Math.floor(Math.random() * noiseTypes.length)];
-  console.log(`\x1b[90m${new Date().toISOString()} ${msg}\x1b[0m`);
+  console.log(formatConsoleText('gray', `${new Date().toISOString()} ${msg}`));
 }
 
 async function saveAuditLog(entry: LogEntry) {
@@ -77,17 +93,10 @@ export const logger = {
     const timestamp = new Date().toISOString();
     const sanitizedDetails = sanitizeLogData(details);
 
-    const colors: Record<LogLevel, string> = {
-      INFO: '\x1b[36m',     // Cyan
-      WARN: '\x1b[33m',     // Yellow
-      ERROR: '\x1b[31m',    // Red
-      SECURITY: '\x1b[35m', // Magenta
-    };
-    const reset = '\x1b[0m';
-    const color = colors[level] || reset;
+    const label = formatConsoleText(LEVEL_STYLES[level], `[${level}] [${action}]`);
 
     console.log(
-      `${color}[${level}] [${action}]${reset} ${timestamp} | Actor: ${actor || 'SYSTEM'} | IP: ${ip || 'internal'}`,
+      `${label} ${timestamp} | Actor: ${actor || 'SYSTEM'} | IP: ${ip || 'internal'}`,
       sanitizedDetails ? JSON.stringify(sanitizedDetails) : ''
     );
 

@@ -1,3 +1,4 @@
+import styles from './MetadataRow.module.css';
 interface MetadataItem {
   label: string;
   value: string;
@@ -5,14 +6,14 @@ interface MetadataItem {
 
 export function MetadataTable({ items }: { items: MetadataItem[] }) {
   return (
-    <dl className="grid grid-cols-1 gap-x-10 sm:grid-cols-2">
+    <dl className={styles.dl}>
       {items.map((item) => (
         <div
           key={item.label}
-          className="flex items-start justify-between gap-4 border-b border-line py-2.5 last:border-b-0"
+          className={styles.groupLayout}
         >
-          <dt className="text-body-sm text-ink-muted">{item.label}</dt>
-          <dd className="text-right text-body-sm font-semibold text-ink">{item.value}</dd>
+          <dt className={styles.dt}>{item.label}</dt>
+          <dd className={styles.dd}>{item.value}</dd>
         </div>
       ))}
     </dl>

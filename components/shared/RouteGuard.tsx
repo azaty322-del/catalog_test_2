@@ -6,6 +6,7 @@ import { routes } from '@/constants';
 import { useAuth } from '@/providers/AuthProvider';
 import { useI18n } from '@/providers/I18nProvider';
 import type { Role } from '@/lib/auth';
+import styles from './RouteGuard.module.css';
 
 interface RouteGuardProps {
   /** Роль, без которой страница не отдаётся. Не указана — достаточно быть авторизованным. */
@@ -39,7 +40,7 @@ export function RouteGuard({ requiredRole, children }: RouteGuardProps) {
 
   if (!isReady || !allowed) {
     return (
-      <div className="container-page py-20 text-center text-body-sm text-ink-muted" aria-busy="true">
+      <div className={styles.container} aria-busy="true">
         {t('common.loading')}…
       </div>
     );

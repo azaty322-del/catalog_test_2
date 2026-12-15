@@ -1,0 +1,50 @@
+.groupLayout {
+  position: relative;
+  display: flex;
+  height: 2.25rem;
+  width: 78px;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+}
+
+.link {
+  display: flex;
+  flex-shrink: 0;
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  user-select: none;
+  align-items: center;
+  gap: 0.875rem;
+}
+
+.image {
+  height: 100%;
+  width: auto;
+  -o-object-fit: contain;
+  object-fit: contain;
+  transition-property: transform;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  transition-duration: 150ms;
+}
+
+.emphasis {
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.025em;
+  color: rgb(15 23 42);
+}
+
+.group:hover .image {
+  --ui-scale-x: 1.05;
+  --ui-scale-y: 1.05;
+  transform: translate(var(--ui-translate-x), var(--ui-translate-y)) rotate(var(--ui-rotate)) skewX(var(--ui-skew-x)) skewY(var(--ui-skew-y)) scaleX(var(--ui-scale-x)) scaleY(var(--ui-scale-y));
+}
+
+@media (min-width: 640px) {
+  .emphasis {
+    font-size: 1.125rem;
+    line-height: 1.75rem;
+  }
+}

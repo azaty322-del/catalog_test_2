@@ -2,6 +2,7 @@
 
 import { X } from 'lucide-react';
 import { cn } from '@/lib/utils';
+import styles from './Tag.module.css';
 
 interface TagProps {
   children: React.ReactNode;
@@ -31,11 +32,11 @@ export function Tag({ children, active, onRemove, onClick, className, removeLabe
           : undefined
       }
       className={cn(
-        'inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-body-sm font-medium transition-colors',
+        styles.pill,
         active
-          ? 'bg-primary text-white'
-          : 'bg-primary-light text-primary hover:bg-primary-light/70',
-        interactive && 'cursor-pointer',
+          ? styles.itemActive
+          : styles.itemDefault,
+        interactive && styles.itemModifier,
         className,
       )}
     >
@@ -48,7 +49,7 @@ export function Tag({ children, active, onRemove, onClick, className, removeLabe
             onRemove();
           }}
           aria-label={removeLabel}
-          className="-mr-1 rounded-full p-0.5 opacity-80 transition-opacity hover:opacity-100"
+          className={styles.button}
         >
           <X size={14} />
         </button>

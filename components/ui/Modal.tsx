@@ -3,6 +3,7 @@
 import { AnimatePresence, motion } from 'framer-motion';
 import { X } from 'lucide-react';
 import { useEffect } from 'react';
+import styles from './Modal.module.css';
 
 interface ModalProps {
   open: boolean;
@@ -18,7 +19,7 @@ export function Modal({
   onClose,
   title,
   children,
-  widthClassName = 'max-w-lg',
+  widthClassName = styles.defaultWidth,
   closeLabel = 'Close',
 }: ModalProps) {
   useEffect(() => {
@@ -37,14 +38,14 @@ export function Modal({
   return (
     <AnimatePresence>
       {open && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
+        <div className={styles.groupLayout}>
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.15 }}
             onClick={onClose}
-            className="absolute inset-0 bg-ink/40"
+            className={styles.content}
           />
           <motion.div
             role="dialog"
@@ -54,15 +55,15 @@ export function Modal({
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 12, scale: 0.98 }}
             transition={{ duration: 0.18 }}
-            className={`relative w-full ${widthClassName} rounded-card bg-white p-6 shadow-overlay`}
+            className={`${styles.content2} ${widthClassName} ${styles.content3}`}
           >
-            <div className="mb-4 flex items-start justify-between gap-4">
-              {title && <h2 className="text-h3">{title}</h2>}
+            <div className={styles.groupLayout2}>
+              {title && <h2 className={styles.sectionTitle}>{title}</h2>}
               <button
                 type="button"
                 onClick={onClose}
                 aria-label={closeLabel}
-                className="ml-auto rounded-control p-1 text-ink-muted transition-colors hover:bg-canvas hover:text-ink"
+                className={styles.button}
               >
                 <X size={20} />
               </button>

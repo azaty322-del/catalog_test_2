@@ -1,0 +1,123 @@
+.container {
+  margin-left: auto;
+  margin-right: auto;
+  max-width: 1400px;
+  padding-left: 1.5rem;
+  padding-right: 1.5rem;
+}
+
+.grid {
+  margin-bottom: 3rem;
+  display: grid;
+  grid-template-columns: repeat(1, minmax(0, 1fr));
+  gap: 2rem;
+}
+
+.subheading {
+  margin-bottom: 0.75rem;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  font-weight: 700;
+  color: rgb(15 23 42);
+}
+
+.footer {
+  margin-top: 5rem;
+  border-top-width: 1px;
+  border-color: rgb(241 245 249);
+  background-color: #fff;
+  padding-bottom: 2rem;
+  padding-top: 3rem;
+  font-size: 0.75rem;
+  line-height: 1rem;
+  color: rgb(100 116 139);
+}
+
+.groupLayout {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.groupLayout2 {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  border-top-width: 1px;
+  border-color: rgb(241 245 249);
+  padding-top: 1.5rem;
+  color: rgb(148 163 184);
+}
+
+.image {
+  height: 1.5rem;
+  width: auto;
+  -o-object-fit: contain;
+  object-fit: contain;
+}
+
+.stack {
+  max-width: 24rem;
+}
+
+.stack2 > :not([hidden]) ~ :not([hidden]) {
+  margin-top: 0.5rem;
+  margin-bottom: 0;
+}
+
+.stack > :not([hidden]) ~ :not([hidden]) {
+  margin-top: 1rem;
+  margin-bottom: 0;
+}
+
+.emphasis {
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  font-weight: 700;
+  color: rgb(15 23 42);
+}
+
+.description2 {
+  font-weight: 500;
+  color: rgb(51 65 85);
+}
+
+.description {
+  line-height: 1.625;
+  color: rgb(100 116 139);
+}
+
+.link2,
+.link:hover {
+  color: rgb(255 90 31);
+}
+
+.link {
+  transition-property: color, background-color, border-color, text-decoration-color, fill, stroke;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  transition-duration: 150ms;
+}
+
+.link2:hover {
+  text-decoration-line: underline;
+}
+
+@media (min-width: 640px) {
+  .groupLayout2 {
+    flex-direction: row;
+  }
+}
+
+@media (min-width: 768px) {
+  .grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
+  .container {
+    padding-left: 3rem;
+    padding-right: 3rem;
+  }
+}

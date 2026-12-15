@@ -2,6 +2,7 @@
 
 import { Check, Minus } from 'lucide-react';
 import { cn } from '@/lib/utils';
+import styles from './Checkbox.module.css';
 
 interface CheckboxProps {
   checked: boolean;
@@ -15,18 +16,18 @@ export function Checkbox({ checked, indeterminate, onChange, label, className }:
   const filled = checked || indeterminate;
 
   return (
-    <label className={cn('flex cursor-pointer items-center gap-2.5 text-body-sm', className)}>
+    <label className={cn(styles.label, className)}>
       <span
         className={cn(
-          'flex h-5 w-5 shrink-0 items-center justify-center rounded-[5px] border transition-colors',
-          filled ? 'border-primary bg-primary text-white' : 'border-line bg-white',
+          styles.groupLayout,
+          filled ? styles.itemActive : styles.itemDefault,
         )}
       >
         {indeterminate ? <Minus size={14} /> : checked ? <Check size={14} /> : null}
       </span>
       <input
         type="checkbox"
-        className="sr-only"
+        className={styles.visuallyHidden}
         checked={checked}
         onChange={(event) => onChange(event.target.checked)}
       />

@@ -8,6 +8,8 @@ import { AuthProvider } from '@/providers/AuthProvider';
 import { CartProvider } from '@/providers/CartProvider';
 import { Header } from '@/components/shared/Header';
 import { Footer } from '@/components/shared/Footer';
+import { Col, Row } from '@/components/shared/Grid';
+import styles from './LocaleLayout.module.css';
 
 export function generateStaticParams() {
   return LOCALES.map((locale) => ({ locale }));
@@ -43,11 +45,13 @@ export default async function LocaleLayout({ children, params }: LayoutProps) {
     <I18nProvider locale={locale}>
       <AuthProvider>
         <CartProvider>
-          <div className="flex min-h-screen flex-col bg-white">
-            <Suspense fallback={<div className="h-20 w-full border-b border-slate-100 bg-white" />}>
+          <div className={styles.groupLayout}>
+            <Suspense fallback={<div className={styles.content} />}>
               <Header locale={locale} categories={categories} />
             </Suspense>
-            <main className="flex-1">{children}</main>
+            <Row as="main" className={styles.main}>
+              <Col className={styles.mainColumn}>{children}</Col>
+            </Row>
             <Footer locale={locale} />
           </div>
         </CartProvider>

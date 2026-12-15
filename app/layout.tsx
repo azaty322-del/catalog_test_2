@@ -1,6 +1,9 @@
 import React from 'react';
 import type { Metadata } from 'next';
+import { Container } from '@/components/shared/Grid';
+import 'bootstrap/dist/css/bootstrap.min.css';
 import './globals.css';
+import styles from './AppLayout.module.css';
 
 export const metadata: Metadata = {
   title: 'UTV — Каталог контента',
@@ -14,18 +17,10 @@ export default function RootLayout({
 }) {
   return (
     <html lang="ru" suppressHydrationWarning>
-      <head>
-        <style dangerouslySetInnerHTML={{ __html: `
-          :root {
-            --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-          }
-          body {
-            font-family: var(--font-sans);
-          }
-        `}} />
-      </head>
-      <body className="flex min-h-screen flex-col bg-white text-slate-900 antialiased">
-        {children}
+      <body className={styles.body}>
+        <Container fluid className={styles.root}>
+          {children}
+        </Container>
       </body>
     </html>
   );

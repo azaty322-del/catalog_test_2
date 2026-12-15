@@ -2,6 +2,8 @@
 
 import React, { useState, useEffect, useCallback } from 'react';
 import { X, ChevronLeft, ChevronRight } from 'lucide-react';
+import styles from './StillsGallery.module.css';
+import { Col, Row } from '@/components/shared/Grid';
 
 interface StillsGalleryProps {
   stills: string[];
@@ -51,44 +53,45 @@ export function StillsGallery({ stills, movieTitle = '' }: StillsGalleryProps) {
   if (!stills || stills.length === 0) return null;
 
   return (
-    <section className="space-y-4">
+    <section className={styles.section}>
       {/* Сетка превью кадров */}
-      <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4">
+      <Row xs={2} sm={3} md={4} className={styles.thumbnails}>
         {stills.map((src, index) => (
-          <button
-            key={index}
-            type="button"
-            onClick={() => setCurrentIndex(index)}
-            className="group relative aspect-video w-full overflow-hidden rounded-2xl bg-slate-900 border border-slate-100 shadow-sm transition-transform duration-200 hover:scale-[1.02] cursor-pointer focus:outline-none"
-          >
-            <img
-              src={src}
-              alt={`${movieTitle} — кадр ${index + 1}`}
-              className="h-full w-full object-cover transition-opacity duration-200 group-hover:opacity-90"
-            />
-          </button>
+          <Col key={index}>
+            <button
+              type="button"
+              onClick={() => setCurrentIndex(index)}
+              className={styles.button}
+            >
+              <img
+                src={src}
+                alt={`${movieTitle} — кадр ${index + 1}`}
+                className={styles.image}
+              />
+            </button>
+          </Col>
         ))}
-      </div>
+      </Row>
 
       {/* Модальное окно с затемнением фона */}
       {isOpen && currentIndex !== null && (
         <div
           onClick={handleClose}
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/85 backdrop-blur-sm p-4 sm:p-8 transition-opacity animate-in fade-in duration-200"
+          className={styles.groupLayout}
         >
           {/* Кнопка закрытия (крестик) */}
           <button
             type="button"
             onClick={handleClose}
             aria-label="Закрыть"
-            className="absolute top-5 right-5 z-50 p-2.5 rounded-full bg-white/10 hover:bg-white/20 text-white transition-colors cursor-pointer"
+            className={styles.button2}
           >
             <X size={24} />
           </button>
 
           {/* Счетчик кадров */}
           {total > 1 && (
-            <div className="absolute top-6 left-6 text-xs font-semibold text-white/70 bg-black/40 px-3 py-1.5 rounded-full select-none">
+            <div className={styles.pill}>
               {currentIndex + 1} / {total}
             </div>
           )}
@@ -99,7 +102,7 @@ export function StillsGallery({ stills, movieTitle = '' }: StillsGalleryProps) {
               type="button"
               onClick={handlePrev}
               aria-label="Предыдущий кадр"
-              className="absolute left-4 sm:left-8 top-1/2 -translate-y-1/2 z-50 p-3 rounded-full bg-white/10 hover:bg-white/20 text-white transition-all hover:scale-110 cursor-pointer"
+              className={styles.button3}
             >
               <ChevronLeft size={28} />
             </button>
@@ -108,12 +111,12 @@ export function StillsGallery({ stills, movieTitle = '' }: StillsGalleryProps) {
           {/* Увеличенное изображение */}
           <div
             onClick={(e) => e.stopPropagation()}
-            className="relative max-h-[85vh] max-w-5xl overflow-hidden rounded-2xl select-none"
+            className={styles.content}
           >
             <img
               src={stills[currentIndex]}
               alt={`${movieTitle} — кадр ${currentIndex + 1}`}
-              className="max-h-[85vh] max-w-full w-auto h-auto object-contain rounded-2xl shadow-2xl"
+              className={styles.image2}
             />
           </div>
 
@@ -123,7 +126,7 @@ export function StillsGallery({ stills, movieTitle = '' }: StillsGalleryProps) {
               type="button"
               onClick={handleNext}
               aria-label="Следующий кадр"
-              className="absolute right-4 sm:right-8 top-1/2 -translate-y-1/2 z-50 p-3 rounded-full bg-white/10 hover:bg-white/20 text-white transition-all hover:scale-110 cursor-pointer"
+              className={styles.button4}
             >
               <ChevronRight size={28} />
             </button>

@@ -4,6 +4,7 @@ import { FilterBubbles } from '@/components/features/filters/FilterBubbles';
 import { MovieGrid } from './MovieGrid';
 import { CatalogPagination } from './CatalogPagination';
 import type { CatalogResult, FilterValues } from '@/lib/catalog';
+import styles from './CatalogView.module.css';
 
 /**
  * Общая обвязка каталога: бабблы, сетка и пагинация. Используется и на странице
@@ -23,7 +24,7 @@ export function CatalogView({
       <MovieGrid movies={result.items} />
 
       {result.totalPages > 1 && (
-        <div className="mt-12">
+        <div className={styles.content}>
           <CatalogPagination page={result.page} totalPages={result.totalPages} />
         </div>
       )}

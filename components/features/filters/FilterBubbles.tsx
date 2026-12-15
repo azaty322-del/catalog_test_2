@@ -4,6 +4,7 @@ import React, { useState, useRef, useEffect } from 'react';
 import { useRouter, useSearchParams, usePathname } from 'next/navigation';
 import { ChevronDown, X } from 'lucide-react';
 import { Locale } from '@/lib/i18n';
+import styles from './FilterBubbles.module.css';
 
 export interface FilterBubblesProps {
   locale?: Locale;
@@ -190,7 +191,7 @@ export function FilterBubbles({ locale: propLocale, values: _values, total: _tot
   });
 
   return (
-    <div ref={containerRef} className="my-6 flex flex-wrap items-center gap-2.5">
+    <div ref={containerRef} className={styles.groupLayout}>
       {FILTER_CONFIG.map((filter) => {
         let activeValue = searchParams.get(filter.id);
         if (filter.id === 'category' && !activeValue && categoryFromPath) {
@@ -202,35 +203,33 @@ export function FilterBubbles({ locale: propLocale, values: _values, total: _tot
         const activeOption = filter.options.find((o) => o.value === activeValue);
 
         return (
-          <div key={filter.id} className="relative">
+          <div key={filter.id} className={styles.content}>
             <button
               type="button"
               onClick={() => setOpenDropdown(isOpen ? null : filter.id)}
-              className={`inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm font-medium transition-all ${
-                activeValue
-                  ? 'bg-[#ff5a1f] text-white shadow-sm shadow-orange-500/20'
-                  : 'border border-slate-200 bg-white text-slate-700 hover:border-slate-300 hover:bg-slate-50'
-              }`}
+              className={`${styles.button} ${activeValue
+                  ? styles.buttonActive
+                  : styles.buttonDefault}`}
             >
               <span>{activeOption ? activeOption.label : filterName}</span>
               {activeValue ? (
                 <span
                   onClick={(e) => handleClearKey(filter.id, e)}
-                  className="rounded-full p-0.5 hover:bg-black/20"
+                  className={styles.pill}
                 >
                   <X size={14} />
                 </span>
               ) : (
                 <ChevronDown
                   size={15}
-                  className={`text-slate-400 transition-transform ${isOpen ? 'rotate-180' : ''}`}
+                  className={`${styles.chevronDown} ${isOpen ? styles.flipped : ''}`}
                 />
               )}
             </button>
 
             {/* Выпадающее окно выбора значений с увеличенным шрифтом */}
             {isOpen && (
-              <div className="absolute top-full left-0 mt-2 min-w-[220px] rounded-2xl border border-slate-100 bg-white p-2 shadow-xl z-30 animate-in fade-in slide-in-from-top-1 duration-150">
+              <div className={styles.content2}>
                 {filter.options.map((opt) => {
                   const isSelected = activeValue === opt.value;
                   return (
@@ -238,14 +237,12 @@ export function FilterBubbles({ locale: propLocale, values: _values, total: _tot
                       key={opt.value}
                       type="button"
                       onClick={() => handleSelect(filter.id, opt.value)}
-                      className={`flex w-full items-center justify-between rounded-xl px-3.5 py-2.5 text-sm font-medium text-left transition-colors ${
-                        isSelected
-                          ? 'bg-orange-50 text-[#ff5a1f] font-semibold'
-                          : 'text-slate-700 hover:bg-slate-50'
-                      }`}
+                      className={`${styles.button2} ${isSelected
+                          ? styles.buttonActive2
+                          : styles.buttonDefault2}`}
                     >
                       <span>{opt.label}</span>
-                      {isSelected && <span className="text-[#ff5a1f] font-bold">✓</span>}
+                      {isSelected && <span className={styles.emphasis}>✓</span>}
                     </button>
                   );
                 })}
@@ -259,7 +256,7 @@ export function FilterBubbles({ locale: propLocale, values: _values, total: _tot
         <button
           type="button"
           onClick={handleResetAll}
-          className="text-sm font-semibold text-[#ff5a1f] hover:underline ml-2 transition-all"
+          className={styles.button3}
         >
           {locale === 'ru' ? 'Сбросить все' : 'Reset all'}
         </button>

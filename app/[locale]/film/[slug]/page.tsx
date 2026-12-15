@@ -17,6 +17,8 @@ import { StillsGallery } from '@/components/features/movies/StillsGallery';
 import { MovieCard } from '@/components/features/movies/MovieCard';
 import { TrailerLink } from '@/components/features/movies/TrailerLink';
 import type { Trailer } from '@/types/catalog';
+import styles from './SlugPage.module.css';
+import { Col, Row } from '@/components/shared/Grid';
 
 interface FilmPageProps {
   params: {
@@ -104,12 +106,12 @@ export default async function FilmPage({ params }: FilmPageProps) {
   ].filter((item) => item.value != null && String(item.value).trim() !== '');
 
   return (
-    <div className="mx-auto max-w-[1400px] px-6 lg:px-12 py-8 space-y-12">
+    <div className={styles.container}>
       {/* Кнопка «Назад в каталог» */}
       <div>
         <Link
           href={`/${locale}`}
-          className="inline-flex items-center gap-2 text-sm font-semibold text-slate-500 hover:text-[#ff5a1f] transition-colors"
+          className={styles.link}
         >
           <ArrowLeft size={16} />
           <span>{t('film.back', 'Назад в каталог')}</span>
@@ -117,54 +119,54 @@ export default async function FilmPage({ params }: FilmPageProps) {
       </div>
 
       {/* Основной блок: Постер + Характеристики */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-10">
+      <Row className={styles.filmDetails}>
         {/* Левая колонка: Превью постера и трейлер */}
-        <div className="lg:col-span-5 space-y-4">
-          <div className="relative aspect-video w-full overflow-hidden rounded-2xl bg-slate-900 shadow-md">
+        <Col xs={12} lg={5} className={styles.posterColumn}>
+          <div className={styles.content}>
             {movie.poster ? (
               <img
                 src={movie.poster}
                 alt={title}
-                className="h-full w-full object-cover"
+                className={styles.image}
               />
             ) : (
-              <div className="flex h-full w-full items-center justify-center text-slate-500">
+              <div className={styles.groupLayout}>
                 <Film size={48} />
               </div>
             )}
           </div>
 
           {trailerObj.url && (
-            <div className="pt-2">
+            <div className={styles.content2}>
               <TrailerLink title={title} trailer={trailerObj} />
             </div>
           )}
-        </div>
+        </Col>
 
         {/* Правая колонка: Название, Таблица метаданных, Теги, Кнопка корзины */}
-        <div className="lg:col-span-7 flex flex-col justify-between">
+        <Col xs={12} lg={7} className={styles.groupLayout2}>
           <div>
-            <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900">
+            <h1 className={styles.title}>
               {title}
             </h1>
 
             {description && (
-              <p className="mt-4 text-base text-slate-600 leading-relaxed">
+              <p className={styles.description}>
                 {description}
               </p>
             )}
 
             {/* Таблица метаданных с увеличенным кеглем */}
-            <div className="mt-8 border-t border-slate-100 pt-6">
+            <div className={styles.content3}>
               {/* На lg правая колонка узкая — две колонки там не помещаются, поэтому одна */}
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2 gap-x-8 gap-y-3.5 text-sm">
+              <div className={styles.grid2}>
                 {metadataItems.map((item, idx) => (
                   <div
                     key={idx}
-                    className={`flex items-baseline justify-between gap-4 border-b border-slate-50 pb-2 ${item.wide ? 'col-span-full' : ''}`}
+                    className={`${styles.groupLayout3} ${item.wide ? styles.itemActive : ''}`}
                   >
-                    <span className="whitespace-nowrap text-slate-500 font-medium">{item.label}</span>
-                    <span className="font-semibold text-slate-900 text-right">
+                    <span className={styles.content4}>{item.label}</span>
+                    <span className={styles.emphasis}>
                       {String(item.value)}
                     </span>
                   </div>
@@ -174,16 +176,16 @@ export default async function FilmPage({ params }: FilmPageProps) {
 
             {/* Теги */}
             {movie.tags && movie.tags.length > 0 && (
-              <div className="mt-6 pt-4 border-t border-slate-100">
-                <div className="text-xs font-bold text-slate-400 uppercase tracking-wider mb-2.5">
+              <div className={styles.content5}>
+                <div className={styles.emphasis2}>
                   {t('film.tags', 'Теги')}
                 </div>
-                <div className="flex flex-wrap gap-2">
+                <div className={styles.groupLayout4}>
                   {movie.tags.map((tag, idx) => (
                     <Link
                       key={idx}
                       href={`/${locale}?q=${encodeURIComponent(tag.replace(/^#/, ''))}`}
-                      className="inline-block rounded-lg bg-orange-50/80 px-3 py-1.5 text-sm font-medium text-[#ff5a1f] hover:bg-orange-100 transition-colors"
+                      className={styles.link2}
                     >
                       {tag.startsWith('#') ? tag : `#${tag}`}
                     </Link>
@@ -194,16 +196,16 @@ export default async function FilmPage({ params }: FilmPageProps) {
           </div>
 
           {/* Кнопка добавления в корзину */}
-          <div className="mt-8 pt-6 border-t border-slate-100">
+          <div className={styles.content3}>
             <AddToCartButton movie={movie} />
           </div>
-        </div>
-      </div>
+        </Col>
+      </Row>
 
       {/* Галерея кадров из тайтла */}
       {movie.stills && movie.stills.length > 0 && (
-        <div className="pt-8 border-t border-slate-100">
-          <h2 className="text-xl font-bold text-slate-900 mb-5">
+        <div className={styles.content6}>
+          <h2 className={styles.sectionTitle}>
             {t('film.stills', 'Кадры из тайтла')}
           </h2>
           <StillsGallery stills={movie.stills} />
@@ -212,11 +214,11 @@ export default async function FilmPage({ params }: FilmPageProps) {
 
       {/* Похожие тайтлы */}
       {relatedMovies && relatedMovies.length > 0 && (
-        <div className="pt-8 border-t border-slate-100">
-          <h2 className="text-xl font-bold text-slate-900 mb-6">
+        <div className={styles.content6}>
+          <h2 className={styles.sectionTitle2}>
             {locale === 'ru' ? 'Похожие тайтлы' : 'Related titles'}
           </h2>
-          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+          <div className={styles.grid3}>
             {relatedMovies.map((relMovie) => (
               <MovieCard key={relMovie.id} movie={relMovie} locale={locale} />
             ))}

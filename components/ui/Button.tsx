@@ -2,27 +2,28 @@ import Link from 'next/link';
 import { forwardRef } from 'react';
 import type { ButtonHTMLAttributes, ReactNode } from 'react';
 import { cn } from '@/lib/utils';
+import styles from './Button.module.css';
 
 export type ButtonVariant = 'primary' | 'secondary' | 'ghost';
 export type ButtonSize = 'large' | 'medium' | 'small';
 
 const variants: Record<ButtonVariant, string> = {
   primary:
-    'bg-primary text-white hover:bg-primary-hover disabled:bg-primary/40 disabled:text-white',
+    styles.primary,
   secondary:
-    'border border-primary bg-white text-primary hover:border-primary-hover hover:text-primary-hover disabled:border-primary/30 disabled:text-primary/40',
+    styles.secondary,
   ghost:
-    'bg-transparent text-primary hover:text-primary-hover disabled:text-primary/40',
+    styles.ghost,
 };
 
 const sizes: Record<ButtonSize, string> = {
-  large: 'h-12 px-6 text-[15px]',
-  medium: 'h-10 px-4 text-[14px]',
-  small: 'h-8 px-3 text-[13px]',
+  large: styles.large,
+  medium: styles.medium,
+  small: styles.small,
 };
 
 const base =
-  'inline-flex items-center justify-center gap-2 rounded-control font-semibold transition-colors disabled:cursor-not-allowed';
+  styles.button;
 
 interface CommonProps {
   variant?: ButtonVariant;
@@ -47,8 +48,8 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button
         base,
         variants[variant],
         sizes[size],
-        variant === 'ghost' && 'px-0',
-        fullWidth && 'w-full',
+        variant === 'ghost' && styles.buttonModifier,
+        fullWidth && styles.buttonModifier2,
         className,
       )}
       {...props}
@@ -77,8 +78,8 @@ export function ButtonLink({
         base,
         variants[variant],
         sizes[size],
-        variant === 'ghost' && 'px-0',
-        fullWidth && 'w-full',
+        variant === 'ghost' && styles.buttonModifier,
+        fullWidth && styles.buttonModifier2,
         className,
       )}
     >

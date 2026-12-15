@@ -1,6 +1,7 @@
 'use client';
 
 import { cn } from '@/lib/utils';
+import styles from './Pagination.module.css';
 
 interface PaginationProps {
   page: number;
@@ -34,22 +35,22 @@ export function Pagination({ page, totalPages, onPageChange, labels }: Paginatio
    * поэтому фон задаётся явно в каждом состоянии.
    */
   const cell =
-    'flex h-9 min-w-9 items-center justify-center rounded-control border border-line px-3 text-body-sm font-medium transition-colors';
+    styles.pageButton;
 
   return (
-    <nav className="flex flex-wrap items-center justify-center gap-2" aria-label={labels.nav}>
+    <nav className={styles.navigation} aria-label={labels.nav}>
       <button
         type="button"
         onClick={() => onPageChange(page - 1)}
         disabled={page === 1}
-        className={cn(cell, 'bg-white hover:border-primary hover:text-primary disabled:opacity-40 disabled:hover:border-line disabled:hover:text-ink')}
+        className={cn(cell, styles.button)}
       >
         {labels.previous}
       </button>
 
       {buildPages(page, totalPages).map((item, index) =>
         item === 'gap' ? (
-          <span key={`gap-${index}`} className="px-1 text-ink-muted">
+          <span key={`gap-${index}`} className={styles.content}>
             …
           </span>
         ) : (
@@ -61,8 +62,8 @@ export function Pagination({ page, totalPages, onPageChange, labels }: Paginatio
             className={cn(
               cell,
               item === page
-                ? 'border-primary bg-primary text-white'
-                : 'bg-white hover:border-primary hover:text-primary',
+                ? styles.buttonActive
+                : styles.buttonDefault,
             )}
           >
             {item}
@@ -74,7 +75,7 @@ export function Pagination({ page, totalPages, onPageChange, labels }: Paginatio
         type="button"
         onClick={() => onPageChange(page + 1)}
         disabled={page === totalPages}
-        className={cn(cell, 'bg-white hover:border-primary hover:text-primary disabled:opacity-40 disabled:hover:border-line disabled:hover:text-ink')}
+        className={cn(cell, styles.button)}
       >
         {labels.next}
       </button>

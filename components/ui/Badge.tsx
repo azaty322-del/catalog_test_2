@@ -1,12 +1,13 @@
 import { cn } from '@/lib/utils';
+import styles from './Badge.module.css';
 
 type Tone = 'neutral' | 'primary' | 'success' | 'danger';
 
 const tones: Record<Tone, string> = {
-  neutral: 'bg-canvas text-ink-muted',
-  primary: 'bg-primary text-white',
-  success: 'bg-success/10 text-success',
-  danger: 'bg-danger/10 text-danger',
+  neutral: styles.neutral,
+  primary: styles.primary,
+  success: styles.success,
+  danger: styles.danger,
 };
 
 export function Badge({
@@ -21,7 +22,7 @@ export function Badge({
   return (
     <span
       className={cn(
-        'inline-flex items-center rounded-control px-2.5 py-1 text-caption font-semibold uppercase tracking-wide',
+        styles.groupLayout,
         tones[tone],
         className,
       )}

@@ -2,7 +2,8 @@ import { NextResponse } from 'next/server';
 import { prisma } from '@/lib/prisma';
 import { logger } from '@/lib/logger';
 
-export async function GET(req: Request) {
+// Возвращает журнал событий с заданными фильтрами.
+export const GET = async (req: Request): Promise<Response> => {
   try {
     const { searchParams } = new URL(req.url);
     const level = searchParams.get('level');
@@ -26,18 +27,21 @@ export async function GET(req: Request) {
     });
 
     return NextResponse.json({ logs });
-  } catch (error: any) {
-    logger.error('LOGS_FETCH_ERROR', { error: error.message });
+  } catch (error: unknown) {
+    const message = error instanceof Error ? error.message : undefined;
+    logger.error('LOGS_FETCH_ERROR', { error: message });
     return NextResponse.json({ error: 'Ошибка получения логов' }, { status: 500 });
   }
-}
+};
 
-export async function DELETE() {
+// Очищает журнал событий.
+export const DELETE = async (): Promise<Response> => {
   try {
     await prisma.auditLog.deleteMany({});
     logger.info('LOGS_CLEARED', { message: 'Журнал аудита очищен администратором' });
     return NextResponse.json({ ok: true });
-  } catch (error: any) {
-    return NextResponse.json({ error: error.message }, { status: 500 });
+  } catch (error: unknown) {
+    const message = error instanceof Error ? error.message : undefined;
+    return NextResponse.json({ error: message }, { status: 500 });
   }
-}
+};

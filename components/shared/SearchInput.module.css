@@ -1,0 +1,54 @@
+.search {
+  pointer-events: none;
+  position: absolute;
+  left: 0.875rem;
+  top: 50%;
+  --ui-translate-y: -50%;
+  transform: translate(var(--ui-translate-x), var(--ui-translate-y)) rotate(var(--ui-rotate)) skewX(var(--ui-skew-x)) skewY(var(--ui-skew-y)) scaleX(var(--ui-scale-x)) scaleY(var(--ui-scale-y));
+  color: var(--color-ink-muted);
+}
+
+.button {
+  position: absolute;
+  right: 0.75rem;
+  top: 50%;
+  --ui-translate-y: -50%;
+  transform: translate(var(--ui-translate-x), var(--ui-translate-y)) rotate(var(--ui-rotate)) skewX(var(--ui-skew-x)) skewY(var(--ui-skew-y)) scaleX(var(--ui-scale-x)) scaleY(var(--ui-scale-y));
+  color: var(--color-ink-muted);
+}
+
+.content {
+  position: relative;
+}
+
+.input {
+  height: 2.5rem;
+  width: 100%;
+  border-radius: 8px;
+  border-width: 1px;
+  border-color: var(--color-line);
+  background-color: var(--color-canvas);
+  padding-left: 2.5rem;
+  padding-right: 2.25rem;
+  font-size: 16px;
+  line-height: 24px;
+  transition-property: color, background-color, border-color, text-decoration-color, fill, stroke;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  transition-duration: 150ms;
+}
+
+.input::-moz-placeholder,
+.input::placeholder {
+  color: var(--color-ink-muted);
+}
+
+.button:hover {
+  color: var(--color-ink);
+}
+
+.input:focus {
+  border-color: var(--color-primary);
+  background-color: #fff;
+  outline: 2px solid transparent;
+  outline-offset: 2px;
+}

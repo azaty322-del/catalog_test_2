@@ -3,6 +3,7 @@
 import React from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
+import styles from './Logo.module.css';
 
 interface LogoProps {
   locale?: string;
@@ -16,22 +17,22 @@ export function Logo({ locale = 'ru', title }: LogoProps) {
   return (
     <Link
       href={`/${locale}`}
-      className="flex items-center gap-3.5 group select-none flex-shrink-0"
+      className={styles.link + " " + styles.group}
     >
       {/* Фирменный графический знак UTV MEDIA */}
-      <div className="relative h-9 w-[78px] flex items-center justify-center flex-shrink-0">
+      <div className={styles.groupLayout}>
         <Image
           src="/logo_media_color.png"
           alt="UTV Media"
           width={156}
           height={72}
           priority
-          className="h-full w-auto object-contain transition-transform group-hover:scale-105"
+          className={styles.image}
         />
       </div>
 
       {/* Название сервиса с автоматическим переводом */}
-      <span className="text-base sm:text-lg font-bold text-slate-900 tracking-tight leading-none">
+      <span className={styles.emphasis}>
         {siteTitle}
       </span>
     </Link>

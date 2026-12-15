@@ -3,7 +3,8 @@ import { prisma } from '@/lib/prisma';
 import { notifyNewOrder, OrderData } from '@/lib/notifications';
 import { logger } from '@/lib/logger';
 
-export async function GET() {
+// Возвращает заявки с позициями в порядке от новых к старым.
+export const GET = async (): Promise<Response> => {
   try {
     const dbOrders = await prisma.order.findMany({
       include: { items: true },
@@ -31,13 +32,15 @@ export async function GET() {
     }));
 
     return NextResponse.json({ orders });
-  } catch (error: any) {
-    logger.error('ORDERS_GET_ERROR', { error: error?.message });
+  } catch (error: unknown) {
+    const message = error instanceof Error ? error.message : undefined;
+    logger.error('ORDERS_GET_ERROR', { error: message });
     return NextResponse.json({ error: 'Ошибка получения заказов' }, { status: 500 });
   }
-}
+};
 
-export async function POST(req: NextRequest) {
+// Создаёт заявку и запускает отправку уведомлений.
+export const POST = async (req: NextRequest): Promise<Response> => {
   try {
     const body = await req.json();
     const { fullName, email, phone, company, comment, items } = body;
@@ -95,13 +98,15 @@ export async function POST(req: NextRequest) {
     });
 
     return NextResponse.json({ ok: true, order: newOrder }, { status: 201 });
-  } catch (error: any) {
-    logger.error('ORDER_CREATION_FAILED', { error: error.message });
-    return NextResponse.json({ error: error.message || 'Внутренняя ошибка сервера' }, { status: 500 });
+  } catch (error: unknown) {
+    const message = error instanceof Error ? error.message : undefined;
+    logger.error('ORDER_CREATION_FAILED', { error: message });
+    return NextResponse.json({ error: message || 'Внутренняя ошибка сервера' }, { status: 500 });
   }
-}
+};
 
-export async function PATCH(req: NextRequest) {
+// Обновляет статус заявки.
+export const PATCH = async (req: NextRequest): Promise<Response> => {
   try {
     const body = await req.json();
     const { orderId, status } = body;
@@ -117,8 +122,9 @@ export async function PATCH(req: NextRequest) {
     logger.info('ORDER_PRISMA_STATUS_UPDATED', { orderId, status });
 
     return NextResponse.json({ ok: true });
-  } catch (error: any) {
-    logger.error('ORDER_STATUS_UPDATE_FAILED', { error: error.message });
-    return NextResponse.json({ error: error.message || 'Внутренняя ошибка сервера' }, { status: 500 });
+  } catch (error: unknown) {
+    const message = error instanceof Error ? error.message : undefined;
+    logger.error('ORDER_STATUS_UPDATE_FAILED', { error: message });
+    return NextResponse.json({ error: message || 'Внутренняя ошибка сервера' }, { status: 500 });
   }
-}
+};

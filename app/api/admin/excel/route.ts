@@ -4,7 +4,8 @@ import { prisma } from '@/lib/prisma';
 import { logger } from '@/lib/logger';
 import { getCategorySlug } from '@/lib/filters';
 
-export async function GET() {
+// Выгружает каталог в Excel.
+export const GET = async (): Promise<Response> => {
   try {
     const dbMovies = await prisma.movie.findMany({ orderBy: { createdAt: 'asc' } });
     const moviesList = dbMovies.map((m) => ({
@@ -39,13 +40,15 @@ export async function GET() {
         'Content-Disposition': 'attachment; filename="UTV_Media_Catalog.xlsx"',
       },
     });
-  } catch (error: any) {
-    logger.error('EXCEL_EXPORT_ERROR', { error: error.message });
+  } catch (error: unknown) {
+    const message = error instanceof Error ? error.message : undefined;
+    logger.error('EXCEL_EXPORT_ERROR', { error: message });
     return NextResponse.json({ error: 'Ошибка экспорта в Excel' }, { status: 500 });
   }
-}
+};
 
-export async function POST(req: Request) {
+// Импортирует записи каталога из Excel.
+export const POST = async (req: Request): Promise<Response> => {
   try {
     const formData = await req.formData();
     const file = formData.get('file') as File | null;
@@ -141,8 +144,9 @@ export async function POST(req: Request) {
       updated: parsedMovies.length - created,
       totalCount,
     });
-  } catch (error: any) {
-    logger.error('EXCEL_IMPORT_ERROR', { error: error.message });
-    return NextResponse.json({ error: 'Ошибка импорта Excel файла: ' + error.message }, { status: 500 });
+  } catch (error: unknown) {
+    const message = error instanceof Error ? error.message : undefined;
+    logger.error('EXCEL_IMPORT_ERROR', { error: message });
+    return NextResponse.json({ error: 'Ошибка импорта Excel файла: ' + message }, { status: 500 });
   }
-}
+};

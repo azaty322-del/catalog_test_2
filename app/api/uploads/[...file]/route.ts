@@ -11,10 +11,11 @@ const MIME_TYPES: Record<string, string> = {
   '.svg': 'image/svg+xml',
 };
 
-export async function GET(
+// Возвращает ранее сохранённый файл по его адресу.
+export const GET = async (
   req: Request,
   { params }: { params: { file: string[] } }
-) {
+): Promise<Response> => {
   try {
     const filename = Array.isArray(params.file) ? params.file.join('/') : params.file;
     // Защита от path traversal
@@ -35,7 +36,7 @@ export async function GET(
         'Cache-Control': 'public, max-age=31536000, immutable',
       },
     });
-  } catch (error: any) {
+  } catch (error: unknown) {
     return NextResponse.json({ error: 'Ошибка чтения файла' }, { status: 500 });
   }
-}
+};

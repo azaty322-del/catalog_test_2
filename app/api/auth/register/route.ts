@@ -8,7 +8,8 @@ import {
 import type { User } from '@/lib/auth/types';
 import { logger } from '@/lib/logger';
 
-export async function POST(req: NextRequest) {
+// Регистрирует пользователя и открывает сессию.
+export const POST = async (req: NextRequest): Promise<Response> => {
   try {
     const { email, password, fullName, phone, company, position } = await req.json();
 
@@ -69,8 +70,9 @@ export async function POST(req: NextRequest) {
     });
 
     return res;
-  } catch (error: any) {
-    logger.error('AUTH_REGISTER_ERROR', { error: error?.message });
+  } catch (error: unknown) {
+    const message = error instanceof Error ? error.message : undefined;
+    logger.error('AUTH_REGISTER_ERROR', { error: message });
     return NextResponse.json({ ok: false, reason: 'invalid_credentials' }, { status: 500 });
   }
-}
+};

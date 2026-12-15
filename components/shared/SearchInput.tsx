@@ -6,6 +6,7 @@ import { useState } from 'react';
 import { routes } from '@/constants';
 import { cn } from '@/lib/utils';
 import { useI18n } from '@/providers/I18nProvider';
+import styles from './SearchInput.module.css';
 
 export function SearchInput({ defaultValue = '', className }: { defaultValue?: string; className?: string }) {
   const router = useRouter();
@@ -19,8 +20,8 @@ export function SearchInput({ defaultValue = '', className }: { defaultValue?: s
   };
 
   return (
-    <div className={cn('relative', className)}>
-      <Search size={16} className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-ink-muted" />
+    <div className={cn(styles.content, className)}>
+      <Search size={16} className={styles.search} />
       <input
         type="search"
         value={value}
@@ -30,15 +31,14 @@ export function SearchInput({ defaultValue = '', className }: { defaultValue?: s
         onKeyDown={(event) => {
           if (event.key === 'Enter') submit();
         }}
-        className="h-10 w-full rounded-control border border-line bg-canvas pl-10 pr-9 text-body-sm
-          transition-colors placeholder:text-ink-muted focus:border-primary focus:bg-white focus:outline-none"
+        className={styles.input}
       />
       {value && (
         <button
           type="button"
           onClick={() => setValue('')}
           aria-label={t('nav.clear')}
-          className="absolute right-3 top-1/2 -translate-y-1/2 text-ink-muted hover:text-ink"
+          className={styles.button}
         >
           <X size={15} />
         </button>

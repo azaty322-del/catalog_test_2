@@ -14,6 +14,8 @@ import { formatDuration, formatYears } from '@/lib/format';
 import { useCart } from '@/providers/CartProvider';
 import { useI18n } from '@/providers/I18nProvider';
 import { resolveText } from '@/types/catalog';
+import styles from './CartView.module.css';
+import { Col, Row } from '@/components/shared/Grid';
 
 interface OrderContact {
   fullName: string;
@@ -137,31 +139,31 @@ export function CartView() {
   };
 
   if (!isReady) {
-    return <div className="container-page py-16" aria-busy="true" />;
+    return <div className={styles.container} aria-busy="true" />;
   }
 
   return (
-    <div className="container-page py-9">
-      <div className="flex flex-wrap items-center justify-between gap-4">
-        <div className="flex flex-wrap items-baseline gap-3">
-          <h1 className="text-h1">{t('cart.title')}</h1>
-          <span className="text-h3 text-ink-muted">
+    <div className={styles.container2}>
+      <div className={styles.groupLayout}>
+        <div className={styles.groupLayout2}>
+          <h1 className={styles.title}>{t('cart.title')}</h1>
+          <span className={styles.content}>
             ({count} {plural(count, { one: t('cart.videos'), few: t('cart.videos'), many: t('cart.videos') })})
           </span>
         </div>
 
         {count > 0 && (
-          <div className="flex flex-wrap items-center gap-2">
+          <div className={styles.groupLayout3}>
             <button
               type="button"
               onClick={handleShare}
-              className="inline-flex items-center gap-2 rounded-lg border border-line bg-surface px-4 py-2 text-body-sm font-medium transition-colors hover:border-primary hover:text-primary active:scale-[0.98]"
+              className={styles.button}
               title={t('cart.share')}
             >
               {copied ? (
                 <>
-                  <Check size={16} className="text-success" />
-                  <span className="font-semibold text-success">{t('cart.copied')}</span>
+                  <Check size={16} className={styles.check} />
+                  <span className={styles.emphasis}>{t('cart.copied')}</span>
                 </>
               ) : (
                 <>
@@ -173,7 +175,7 @@ export function CartView() {
             <button
               type="button"
               onClick={clear}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-line bg-surface px-3 py-2 text-caption font-medium text-ink-muted transition-colors hover:border-danger hover:text-danger"
+              className={styles.button2}
               title={t('cart.clear')}
             >
               <Trash2 size={14} />
@@ -184,19 +186,19 @@ export function CartView() {
       </div>
 
       {importedNotice && (
-        <div className="mt-4 flex items-center justify-between rounded-lg border border-success/30 bg-success/10 px-4 py-3 text-body-sm text-success">
-          <div className="flex items-center gap-2">
+        <div className={styles.groupLayout4}>
+          <div className={styles.groupLayout5}>
             <Check size={18} />
             <span>{importedNotice}</span>
           </div>
-          <button type="button" onClick={() => setImportedNotice(null)} className="text-ink-muted hover:text-ink">
+          <button type="button" onClick={() => setImportedNotice(null)} className={styles.button3}>
             <X size={16} />
           </button>
         </div>
       )}
 
       {count === 0 ? (
-        <div className="mt-8">
+        <div className={styles.content2}>
           <EmptyState
             title={t('cart.empty')}
             description={t('cart.emptyText')}
@@ -208,31 +210,31 @@ export function CartView() {
           />
         </div>
       ) : (
-        <div className="mt-8 grid gap-6 lg:grid-cols-[minmax(0,1.55fr)_minmax(0,1fr)] lg:gap-8">
-          <ul className="space-y-4">
+        <Row className={styles.checkoutGrid}>
+          <Col as="ul" xs={12} lg={7} className={styles.list}>
             {items.map((movie) => (
-              <li key={movie.id} className="surface flex items-center gap-4 p-4">
+              <li key={movie.id} className={styles.listItem}>
                 <Link
                   href={routes.film(locale, movie.slug)}
-                  className="relative aspect-video w-[112px] shrink-0 overflow-hidden rounded-[10px] bg-line/60"
+                  className={styles.link}
                 >
-                  <Image src={movie.poster} alt={resolveText(movie.title, locale)} fill sizes="112px" className="object-cover" />
+                  <Image src={movie.poster} alt={resolveText(movie.title, locale)} fill sizes="112px" className={styles.image} />
                 </Link>
 
-                <div className="min-w-0 flex-1">
+                <div className={styles.content3}>
                   <Link
                     href={routes.film(locale, movie.slug)}
-                    className="block truncate text-body-sm font-bold transition-colors hover:text-primary"
+                    className={styles.link2}
                   >
                     {resolveText(movie.title, locale)}
                   </Link>
-                  <p className="mt-1 text-caption text-ink-muted">
+                  <p className={styles.description}>
                     {formatDuration(movie.totalDurationMinutes, locale)} • {formatYears(movie)} •{' '}
                     {movie.qualities.join(' / ')}
                   </p>
                 </div>
 
-                <span className="hidden shrink-0 text-body-sm font-semibold text-primary sm:block">
+                <span className={styles.emphasis2}>
                   {t('cart.priceOnRequest')}
                 </span>
 
@@ -240,100 +242,101 @@ export function CartView() {
                   type="button"
                   onClick={() => remove(movie.id)}
                   aria-label={`${t('cart.remove')}: ${resolveText(movie.title, locale)}`}
-                  className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-line
-                    text-ink-muted transition-colors hover:border-danger hover:text-danger"
+                  className={styles.button4}
                 >
                   <X size={15} />
                 </button>
               </li>
             ))}
-          </ul>
+          </Col>
 
-          <aside className="surface h-fit p-6">
-            <h2 className="text-h3">{t('cart.checkout')}</h2>
+          <Col as="aside" xs={12} lg={5}>
+            <div className={styles.sidebar}>
+              <h2 className={styles.sectionTitle}>{t('cart.checkout')}</h2>
 
-            <dl className="mt-5 space-y-2.5 text-body-sm">
-              <div className="flex items-center justify-between gap-4">
-                <dt className="text-ink-muted">{t('cart.totalSelected')}</dt>
-                <dd className="font-bold">{count} {t('cart.items')}</dd>
+              <dl className={styles.dl}>
+                <div className={styles.groupLayout6}>
+                  <dt className={styles.dt}>{t('cart.totalSelected')}</dt>
+                  <dd className={styles.dd}>{count} {t('cart.items')}</dd>
+                </div>
+                <div className={styles.groupLayout6}>
+                  <dt className={styles.dt}>{t('cart.licenseCost')}</dt>
+                  <dd className={styles.dd2}>{t('cart.onRequest')}</dd>
+                </div>
+              </dl>
+
+              <div className={styles.groupLayout7}>
+                <span className={styles.content4}>{locale === 'en' ? 'Share cart link' : 'Поделиться списком'}</span>
+                <button
+                  type="button"
+                  onClick={handleShare}
+                  className={styles.button5}
+                >
+                  {copied ? (
+                    <>
+                      <Check size={13} className={styles.check} />
+                      <span className={styles.check}>{t('cart.copied')}</span>
+                    </>
+                  ) : (
+                    <>
+                      <Copy size={13} />
+                      <span>{t('cart.copyLink')}</span>
+                    </>
+                  )}
+                </button>
               </div>
-              <div className="flex items-center justify-between gap-4">
-                <dt className="text-ink-muted">{t('cart.licenseCost')}</dt>
-                <dd className="font-semibold text-primary">{t('cart.onRequest')}</dd>
-              </div>
-            </dl>
 
-            <div className="mt-4 flex items-center justify-between rounded-lg border border-line bg-line/20 px-3 py-2">
-              <span className="text-caption text-ink-muted">{locale === 'en' ? 'Share cart link' : 'Поделиться списком'}</span>
-              <button
-                type="button"
-                onClick={handleShare}
-                className="inline-flex items-center gap-1.5 text-caption font-semibold text-primary hover:underline"
-              >
-                {copied ? (
-                  <>
-                    <Check size={13} className="text-success" />
-                    <span className="text-success">{t('cart.copied')}</span>
-                  </>
-                ) : (
-                  <>
-                    <Copy size={13} />
-                    <span>{t('cart.copyLink')}</span>
-                  </>
-                )}
-              </button>
+              <div className={styles.content5}>
+                <p className={styles.description2}>{t('cart.contactData')}</p>
+
+                <div className={styles.list}>
+                  <Input
+                    label={t('auth.fullName')}
+                    value={contact.fullName}
+                    onChange={update('fullName')}
+                    error={errors.fullName}
+                  
+                    autoComplete="name"
+                  />
+                  <Input
+                    label={t('auth.email')}
+                    type="email"
+                    value={contact.email}
+                    onChange={update('email')}
+                    error={errors.email}
+                  
+                    autoComplete="email"
+                  />
+                  <Input
+                    label={t('auth.phone')}
+                    type="tel"
+                    value={contact.phone}
+                    onChange={update('phone')}
+                    error={errors.phone}
+                  
+                    autoComplete="tel"
+                  />
+                </div>
+
+                <Button fullWidth className={styles.button6} onClick={submit} disabled={isSubmitting}>
+                  {isSubmitting ? (locale === 'en' ? 'Submitting...' : 'Отправка...') : t('cart.submit')}
+                </Button>
+              </div>
             </div>
-
-            <div className="mt-6 border-t border-line pt-5">
-              <p className="mb-4 text-body-sm font-bold">{t('cart.contactData')}</p>
-
-              <div className="space-y-4">
-                <Input
-                  label={t('auth.fullName')}
-                  value={contact.fullName}
-                  onChange={update('fullName')}
-                  error={errors.fullName}
-                  
-                  autoComplete="name"
-                />
-                <Input
-                  label={t('auth.email')}
-                  type="email"
-                  value={contact.email}
-                  onChange={update('email')}
-                  error={errors.email}
-                  
-                  autoComplete="email"
-                />
-                <Input
-                  label={t('auth.phone')}
-                  type="tel"
-                  value={contact.phone}
-                  onChange={update('phone')}
-                  error={errors.phone}
-                  
-                  autoComplete="tel"
-                />
-              </div>
-
-              <Button fullWidth className="mt-6" onClick={submit} disabled={isSubmitting}>
-                {isSubmitting ? (locale === 'en' ? 'Submitting...' : 'Отправка...') : t('cart.submit')}
-              </Button>
-            </div>
-          </aside>
-        </div>
+          </Col>
+        </Row>
       )}
 
       <Modal open={submitted} onClose={() => setSubmitted(false)} title={t('cart.sent')} closeLabel={t('common.close')}>
-        <div className="flex gap-3">
-          <span className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-success/10 text-success">
+        <div className={styles.groupLayout8}>
+          <span className={styles.pill}>
             <Check size={18} />
           </span>
-          <p className="text-body-sm text-ink-muted">
+          <p className={styles.description3}>
             {t('cart.sentText')}
           </p>
         </div>
-        <div className="mt-6 flex justify-end">
+        <div className={styles.groupLayout9}>
           <ButtonLink href={routes.home(locale)} size="medium">
             {t('errors.backHome')}
           </ButtonLink>

@@ -1,6 +1,7 @@
 import { forwardRef, useId } from 'react';
 import type { InputHTMLAttributes, ReactNode } from 'react';
 import { cn } from '@/lib/utils';
+import styles from './Input.module.css';
 
 export interface InputProps extends InputHTMLAttributes<HTMLInputElement> {
   label?: string;
@@ -17,15 +18,15 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(function Input(
   const inputId = id ?? generatedId;
 
   return (
-    <div className="w-full">
+    <div className={styles.content}>
       {label && (
-        <label htmlFor={inputId} className="mb-1.5 block text-body-sm text-ink-muted">
+        <label htmlFor={inputId} className={styles.label}>
           {label}
         </label>
       )}
-      <div className="relative">
+      <div className={styles.content2}>
         {icon && (
-          <span className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-ink-muted">
+          <span className={styles.content3}>
             {icon}
           </span>
         )}
@@ -33,10 +34,10 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(function Input(
           ref={ref}
           id={inputId}
           className={cn(
-            'h-11 w-full rounded-control border bg-white px-3.5 text-body-sm text-ink transition-colors',
-            'focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary',
-            Boolean(icon) && 'pl-10',
-            error ? 'border-danger' : 'border-line',
+            styles.input,
+            styles.input2,
+            Boolean(icon) && styles.inputModifier,
+            error ? styles.inputActive : styles.inputDefault,
             className,
           )}
           aria-invalid={error ? true : undefined}
@@ -44,9 +45,9 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(function Input(
         />
       </div>
       {error ? (
-        <p className="mt-1.5 text-caption text-danger">{error}</p>
+        <p className={styles.description}>{error}</p>
       ) : hint ? (
-        <p className="mt-1.5 text-caption text-ink-muted">{hint}</p>
+        <p className={styles.description2}>{hint}</p>
       ) : null}
     </div>
   );

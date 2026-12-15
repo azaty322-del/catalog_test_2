@@ -143,6 +143,7 @@
   "catalog.all": "Все тайтлы",
   "catalog.reset": "Сбросить все",
   "catalog.searchPlaceholder": "Поиск контента...",
+  "catalog.searchResults": "Результаты поиска",
   "catalog.empty.title": "Ничего не найдено",
   "catalog.empty.description": "Попробуйте изменить параметры поиска или сбросить фильтры.",
 

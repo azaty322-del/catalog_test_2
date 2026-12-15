@@ -8,6 +8,7 @@ import { parseFilters } from '@/lib/filters';
 import { getTranslator, LOCALES } from '@/lib/i18n';
 import { resolveText } from '@/types/catalog';
 import type { Locale } from '@/types/catalog';
+import styles from './CategoryPage.module.css';
 
 interface PageProps {
   params: { locale: Locale; category: string };
@@ -33,10 +34,10 @@ export default async function CategoryPage({ params, searchParams }: PageProps) 
 
   if (category.isEmpty) {
     return (
-      <div className="container-page py-9">
-        <h1 className="text-h1">{title}</h1>
-        <div className="mt-8">
-          <EmptyState title={t('catalog.empty')} description={t('catalog.emptyText')} />
+      <div className={styles.container}>
+        <h1 className={styles.title}>{title}</h1>
+        <div className={styles.content}>
+          <EmptyState title={t('catalog.empty.title')} description={t('catalog.empty.description')} />
         </div>
       </div>
     );
@@ -51,10 +52,10 @@ export default async function CategoryPage({ params, searchParams }: PageProps) 
   ]);
 
   return (
-    <div className="container-page py-9">
-      <h1 className="text-h1">{title}</h1>
+    <div className={styles.container}>
+      <h1 className={styles.title}>{title}</h1>
 
-      <div className="mt-6">
+      <div className={styles.content2}>
         <Suspense fallback={null}>
           <CatalogView result={result} filterValues={filterValues} />
         </Suspense>

@@ -1,0 +1,34 @@
+.groupLayout {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  font-size: 16px;
+  line-height: 24px;
+}
+
+.groupLayout2 {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.link {
+  font-weight: 600;
+  text-transform: uppercase;
+  transition-property: color, background-color, border-color, text-decoration-color, fill, stroke;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  transition-duration: 150ms;
+}
+
+.linkActive,
+.linkDefault:hover {
+  color: var(--color-ink);
+}
+
+.linkDefault {
+  color: var(--color-ink-muted);
+}
+
+.content {
+  color: var(--color-line);
+}

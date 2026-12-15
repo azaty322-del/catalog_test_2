@@ -52,7 +52,8 @@ function formatMovieFromPrisma(m: any) {
   };
 }
 
-export async function GET(req: NextRequest) {
+// Возвращает записи каталога по параметрам запроса.
+export const GET = async (req: NextRequest): Promise<Response> => {
   try {
     const { searchParams } = new URL(req.url);
     const idsParam = searchParams.get('ids');
@@ -91,11 +92,12 @@ export async function GET(req: NextRequest) {
     }
 
     return NextResponse.json({ movies: result });
-  } catch (error: any) {
-    logger.error('MOVIES_GET_ERROR', { error: error?.message });
+  } catch (error: unknown) {
+    const message = error instanceof Error ? error.message : undefined;
+    logger.error('MOVIES_GET_ERROR', { error: message });
     return NextResponse.json({ error: 'Ошибка получения тайтлов' }, { status: 500 });
   }
-}
+};
 
 // Поле БД → ключи входящего объекта, из которых оно вычисляется
 const FIELD_SOURCES: Record<string, string[]> = {
@@ -129,7 +131,8 @@ const FIELD_SOURCES: Record<string, string[]> = {
   views: ['views'],
 };
 
-export async function POST(req: NextRequest) {
+// Сохраняет изменения в записях каталога.
+export const POST = async (req: NextRequest): Promise<Response> => {
   try {
     const body = await req.json();
     const incomingList = Array.isArray(body) ? body : [body];
@@ -193,13 +196,15 @@ export async function POST(req: NextRequest) {
     logger.info('MOVIES_PRISMA_UPSERTED', { count: incomingList.length });
 
     return NextResponse.json({ success: true, count: incomingList.length });
-  } catch (error: any) {
-    logger.error('MOVIES_POST_ERROR', { error: error?.message });
-    return NextResponse.json({ error: 'Ошибка сохранения тайтлов', details: error?.message }, { status: 500 });
+  } catch (error: unknown) {
+    const message = error instanceof Error ? error.message : undefined;
+    logger.error('MOVIES_POST_ERROR', { error: message });
+    return NextResponse.json({ error: 'Ошибка сохранения тайтлов', details: message }, { status: 500 });
   }
-}
+};
 
-export async function DELETE(req: NextRequest) {
+// Удаляет выбранный тайтл из каталога.
+export const DELETE = async (req: NextRequest): Promise<Response> => {
   try {
     const { searchParams } = new URL(req.url);
     const id = searchParams.get('id');
@@ -213,8 +218,9 @@ export async function DELETE(req: NextRequest) {
     logger.info('MOVIE_PRISMA_DELETED', { id, slug });
 
     return NextResponse.json({ success: true });
-  } catch (error: any) {
-    logger.error('MOVIE_DELETE_ERROR', { error: error?.message });
+  } catch (error: unknown) {
+    const message = error instanceof Error ? error.message : undefined;
+    logger.error('MOVIE_DELETE_ERROR', { error: message });
     return NextResponse.json({ error: 'Ошибка удаления' }, { status: 500 });
   }
-}
+};

@@ -1,0 +1,31 @@
+.link {
+  margin-top: 0.75rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 500;
+  color: var(--color-primary);
+  text-decoration-line: underline;
+  text-underline-offset: 4px;
+  transition-property: color, background-color, border-color, text-decoration-color, fill, stroke;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  transition-duration: 150ms;
+}
+
+.iframe {
+  aspect-ratio: 16 / 9;
+  width: 100%;
+  border-radius: 8px;
+  border-width: 0px;
+  background-color: var(--color-ink);
+}
+
+.modal {
+  max-width: 48rem;
+}
+
+.link:hover {
+  color: var(--color-primary-hover);
+}

@@ -3,7 +3,8 @@ import { prisma } from '@/lib/prisma';
 import { verifySessionToken, SESSION_COOKIE_NAME } from '@/lib/auth/server';
 import type { Role } from '@/lib/auth/types';
 
-export async function GET(req: NextRequest) {
+// Возвращает данные пользователя из текущей сессии.
+export const GET = async (req: NextRequest): Promise<Response> => {
   try {
     const token = req.cookies.get(SESSION_COOKIE_NAME)?.value;
     if (!token) {
@@ -41,4 +42,4 @@ export async function GET(req: NextRequest) {
   } catch (error) {
     return NextResponse.json({ user: null });
   }
-}
+};

@@ -18,6 +18,8 @@ import { useAuth } from '@/providers/AuthProvider';
 import { useCart } from '@/providers/CartProvider';
 import { useI18n } from '@/providers/I18nProvider';
 import { resolveText } from '@/types/catalog';
+import styles from './AccountView.module.css';
+import { Col, Row } from '@/components/shared/Grid';
 
 export function AccountView() {
   const router = useRouter();
@@ -44,10 +46,10 @@ export function AccountView() {
   };
 
   return (
-    <div className="container-page py-9">
-      <div className="grid gap-6 lg:grid-cols-[220px_minmax(0,1fr)] lg:gap-8">
-        <nav className="h-fit space-y-1" aria-label={t('account.title')}>
-          <div className="surface p-2">
+    <div className={styles.container}>
+      <Row className={styles.accountGrid}>
+        <Col as="nav" xs={12} lg="auto" className={styles.navigation} aria-label={t('account.title')}>
+          <div className={styles.content}>
             {ACCOUNT_TABS.map((item) => (
               <button
                 key={item.id}
@@ -55,8 +57,8 @@ export function AccountView() {
                 onClick={() => setTab(item.id)}
                 aria-current={tab === item.id ? 'page' : undefined}
                 className={cn(
-                  'block w-full rounded-control px-4 py-2.5 text-left text-body-sm transition-colors',
-                  tab === item.id ? 'bg-primary-light font-semibold text-primary' : 'hover:bg-canvas',
+                  styles.button,
+                  tab === item.id ? styles.buttonActive : styles.buttonDefault,
                 )}
               >
                 {t(item.labelKey)}
@@ -67,7 +69,7 @@ export function AccountView() {
           {isAdmin && (
             <Link
               href={routes.admin(locale)}
-              className="flex items-center gap-2 rounded-card border border-primary bg-white px-4 py-2.5 text-body-sm font-semibold text-primary transition-colors hover:bg-primary-light"
+              className={styles.link}
             >
               <LayoutDashboard size={16} />
               {t('account.goToAdmin')}
@@ -77,24 +79,24 @@ export function AccountView() {
           <button
             type="button"
             onClick={handleLogout}
-            className="flex w-full items-center gap-2 rounded-card border border-line bg-white px-4 py-2.5 text-body-sm transition-colors hover:border-danger hover:text-danger"
+            className={styles.button2}
           >
             <LogOut size={16} />
             {t('auth.logout')}
           </button>
-        </nav>
+        </Col>
 
-        <div className="space-y-6">
+        <Col xs={12} lg className={styles.stack}>
           {tab === 'profile' && (
-            <section className="surface p-6 sm:p-7">
-              <div className="flex flex-wrap items-center justify-between gap-3">
-                <h1 className="text-h3">{t('account.personalData')}</h1>
-                <span className="rounded-control bg-canvas px-2.5 py-1 text-caption font-semibold text-ink-muted">
+            <section className={styles.section}>
+              <div className={styles.groupLayout}>
+                <h1 className={styles.title}>{t('account.personalData')}</h1>
+                <span className={styles.emphasis}>
                   {t('account.role')}: {isAdmin ? t('account.roleAdmin') : t('account.roleUser')}
                 </span>
               </div>
 
-              <div className="mt-6 grid gap-5 sm:grid-cols-2">
+              <div className={styles.grid2}>
                 <Input label={t('auth.fullName')} value={user.fullName} onChange={update('fullName')} />
                 <Input label={t('auth.company')} value={user.company ?? ''} onChange={update('company')} />
                 <Input label={t('auth.email')} type="email" value={user.email} onChange={update('email')} />
@@ -102,9 +104,9 @@ export function AccountView() {
                 <Input label={t('auth.phone')} type="tel" value={user.phone ?? ''} onChange={update('phone')} />
               </div>
 
-              <div className="mt-7 flex items-center gap-4">
+              <div className={styles.groupLayout2}>
                 <Button onClick={() => setSaved(true)}>{t('account.save')}</Button>
-                {saved && <span className="text-body-sm text-success">{t('account.saved')}</span>}
+                {saved && <span className={styles.content2}>{t('account.saved')}</span>}
               </div>
             </section>
           )}
@@ -112,11 +114,11 @@ export function AccountView() {
           {tab === 'orders' && <OrdersTable />}
 
           {tab === 'favorites' && (
-            <section className="surface p-6 sm:p-7">
-              <h1 className="text-h3">{t('account.favorites')}</h1>
+            <section className={styles.section}>
+              <h1 className={styles.title}>{t('account.favorites')}</h1>
 
               {favorites.length === 0 ? (
-                <div className="mt-6">
+                <div className={styles.content3}>
                   <EmptyState
                     title={t('account.favoritesEmpty')}
                     description={t('account.favoritesEmptyText')}
@@ -128,21 +130,21 @@ export function AccountView() {
                   />
                 </div>
               ) : (
-                <ul className="mt-6 space-y-4">
+                <ul className={styles.list}>
                   {favorites.map((movie) => (
-                    <li key={movie.id} className="flex items-center gap-4 border-b border-line pb-4 last:border-b-0 last:pb-0">
+                    <li key={movie.id} className={styles.listItem}>
                       <Link
                         href={routes.film(locale, movie.slug)}
-                        className="relative aspect-video w-[96px] shrink-0 overflow-hidden rounded-[10px] bg-line/60"
+                        className={styles.link2}
                       >
-                        <Image src={movie.poster} alt={resolveText(movie.title, locale)} fill sizes="96px" className="object-cover" />
+                        <Image src={movie.poster} alt={resolveText(movie.title, locale)} fill sizes="96px" className={styles.image} />
                       </Link>
 
-                      <div className="min-w-0 flex-1">
-                        <Link href={routes.film(locale, movie.slug)} className="block truncate text-body-sm font-semibold hover:text-primary">
+                      <div className={styles.content4}>
+                        <Link href={routes.film(locale, movie.slug)} className={styles.link3}>
                           {resolveText(movie.title, locale)}
                         </Link>
-                        <p className="mt-1 text-caption text-ink-muted">{formatCardMeta(movie, locale)}</p>
+                        <p className={styles.description}>{formatCardMeta(movie, locale)}</p>
                       </div>
 
                       <Button variant="ghost" size="small" onClick={() => remove(movie.id)}>
@@ -156,20 +158,20 @@ export function AccountView() {
           )}
 
           {tab === 'settings' && (
-            <section className="surface p-6 sm:p-7">
-              <h1 className="text-h3">{t('account.settings')}</h1>
+            <section className={styles.section}>
+              <h1 className={styles.title}>{t('account.settings')}</h1>
 
-              <div className="mt-6">
-                <h2 className="mb-3 text-body-sm font-semibold">{t('account.notifications')}</h2>
-                <div className="space-y-3">
+              <div className={styles.content3}>
+                <h2 className={styles.sectionTitle}>{t('account.notifications')}</h2>
+                <div className={styles.stack2}>
                   <Toggle label={t('account.notifyOrders')} checked={notifyOrders} onChange={setNotifyOrders} />
                   <Toggle label={t('account.notifyNews')} checked={notifyNews} onChange={setNotifyNews} />
                 </div>
               </div>
             </section>
           )}
-        </div>
-      </div>
+        </Col>
+      </Row>
     </div>
   );
 }

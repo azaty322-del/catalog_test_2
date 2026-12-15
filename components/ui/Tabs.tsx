@@ -1,6 +1,7 @@
 'use client';
 
 import { cn } from '@/lib/utils';
+import styles from './Tabs.module.css';
 
 export interface TabItem {
   id: string;
@@ -16,7 +17,7 @@ interface TabsProps {
 
 export function Tabs({ items, value, onChange, className }: TabsProps) {
   return (
-    <div className={cn('flex border-b border-line', className)} role="tablist">
+    <div className={cn(styles.groupLayout, className)} role="tablist">
       {items.map((item) => {
         const active = item.id === value;
         return (
@@ -27,10 +28,10 @@ export function Tabs({ items, value, onChange, className }: TabsProps) {
             aria-selected={active}
             onClick={() => onChange(item.id)}
             className={cn(
-              'flex-1 border-b-2 px-4 pb-3 pt-2 text-body-sm font-semibold transition-colors',
+              styles.button,
               active
-                ? 'border-primary text-primary'
-                : 'border-transparent text-ink-muted hover:text-ink',
+                ? styles.buttonActive
+                : styles.buttonDefault,
             )}
           >
             {item.label}

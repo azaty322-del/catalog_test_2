@@ -24,7 +24,7 @@ npm run typecheck  # проверка типов
 
 ## Стек
 
-Next.js 14 (App Router), TypeScript, Tailwind CSS, Lucide Icons, Framer Motion.
+Next.js 14 (App Router), TypeScript, React Bootstrap, CSS Modules, Lucide Icons, Framer Motion.
 
 ## Разделы каталога
 

@@ -1,5 +1,6 @@
 import { AlertCircle, CheckCircle2 } from 'lucide-react';
 import { cn } from '@/lib/utils';
+import styles from './Alert.module.css';
 
 interface AlertProps {
   tone?: 'error' | 'success';
@@ -16,17 +17,17 @@ export function Alert({ tone = 'error', title, description, className }: AlertPr
     <div
       role="alert"
       className={cn(
-        'flex gap-3 rounded-control border px-4 py-3',
-        isError ? 'border-danger/30 bg-danger/5' : 'border-success/30 bg-success/5',
+        styles.groupLayout,
+        isError ? styles.itemActive : styles.itemDefault,
         className,
       )}
     >
-      <Icon size={18} className={cn('mt-0.5 shrink-0', isError ? 'text-danger' : 'text-success')} />
+      <Icon size={18} className={cn(styles.icon, isError ? styles.iconActive : styles.iconDefault)} />
       <div>
-        <p className={cn('text-body-sm font-semibold', isError ? 'text-danger' : 'text-success')}>
+        <p className={cn(styles.description, isError ? styles.iconActive : styles.iconDefault)}>
           {title}
         </p>
-        {description && <p className="mt-0.5 text-body-sm text-ink-muted">{description}</p>}
+        {description && <p className={styles.description2}>{description}</p>}
       </div>
     </div>
   );

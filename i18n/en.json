@@ -53,6 +53,7 @@
   "filters.all": "All",
   "catalog.title": "Catalog",
   "catalog.found": "Found",
+  "catalog.searchResults": "Search results",
   "catalog.movies": "films",
   "catalog.movies_one": "film",
   "catalog.movies_few": "films",

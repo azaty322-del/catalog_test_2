@@ -3,8 +3,9 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { isLocale, Locale } from '@/lib/i18n';
 import { findMovies, getCategories, CATEGORY_MAP } from '@/lib/catalog';
-import { MovieCard } from '@/components/features/movies/MovieCard';
+import { MovieGrid } from '@/components/features/movies/MovieGrid';
 import { FilterBubbles } from '@/components/features/filters/FilterBubbles';
+import styles from './LocalePage.module.css';
 
 export const dynamic = 'force-dynamic';
 export const revalidate = 0;
@@ -48,9 +49,9 @@ export default async function HomePage({ params, searchParams }: PageProps) {
   const activeCategoryTitle = categoryMeta ? categoryMeta.ru : null;
 
   return (
-    <div className="mx-auto max-w-[1400px] px-6 lg:px-12 py-8">
+    <div className={styles.container}>
       {/* Заголовок с увеличенным кеглем */}
-      <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900">
+      <h1 className={styles.title}>
         {query
           ? `Найдено ${pluralizeTitles(total, locale)} по запросу «${query}»`
           : activeCategoryTitle
@@ -63,32 +64,28 @@ export default async function HomePage({ params, searchParams }: PageProps) {
 
       {/* Сетка тайтлов */}
       {movies.length === 0 ? (
-        <div className="py-24 text-center rounded-2xl border border-dashed border-slate-200 bg-white">
-          <p className="text-lg font-bold text-slate-800">Ничего не найдено</p>
-          <p className="mt-1 text-sm text-slate-400">
+        <div className={styles.content}>
+          <p className={styles.description}>Ничего не найдено</p>
+          <p className={styles.description2}>
             Попробуйте изменить поисковый запрос или сбросить параметры фильтрации.
           </p>
           <Link
             href={`/${locale}`}
-            className="inline-block mt-4 text-sm font-semibold text-[#ff5a1f] hover:underline"
+            className={styles.link}
           >
             Показать все тайтлы
           </Link>
         </div>
       ) : (
-        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-x-6 gap-y-8">
-          {movies.map((movie) => (
-            <MovieCard key={movie.id} movie={movie} locale={locale} />
-          ))}
-        </div>
+        <MovieGrid movies={movies} layout="home" locale={locale} priorityCount={0} />
       )}
 
       {/* Пагинация */}
       {totalPages > 1 && (
-        <div className="mt-14 flex items-center justify-center gap-2 text-sm font-semibold text-slate-700">
+        <div className={styles.groupLayout}>
           <Link
             href={`/${locale}?${new URLSearchParams({ ...currentSearchParams as any, page: String(Math.max(1, currentPage - 1)) })}`}
-            className={`px-3.5 py-2 transition-colors ${currentPage <= 1 ? 'opacity-40 pointer-events-none' : 'hover:text-[#ff5a1f]'}`}
+            className={`${styles.link2} ${currentPage <= 1 ? styles.linkActive : styles.linkDefault}`}
           >
             Назад
           </Link>
@@ -100,12 +97,10 @@ export default async function HomePage({ params, searchParams }: PageProps) {
               const showDots = prev && p - prev > 1;
               return (
                 <React.Fragment key={p}>
-                  {showDots && <span className="px-1 text-slate-400">...</span>}
+                  {showDots && <span className={styles.content2}>...</span>}
                   <Link
                     href={`/${locale}?${new URLSearchParams({ ...currentSearchParams as any, page: String(p) })}`}
-                    className={`h-9 w-9 flex items-center justify-center rounded-lg transition-colors ${
-                      currentPage === p ? 'bg-[#ff5a1f] text-white font-bold shadow-sm' : 'hover:bg-slate-100'
-                    }`}
+                    className={`${styles.link3} ${currentPage === p ? styles.linkActive2 : styles.linkDefault2}`}
                   >
                     {p}
                   </Link>
@@ -115,7 +110,7 @@ export default async function HomePage({ params, searchParams }: PageProps) {
 
           <Link
             href={`/${locale}?${new URLSearchParams({ ...currentSearchParams as any, page: String(Math.min(totalPages, currentPage + 1)) })}`}
-            className={`px-3.5 py-2 transition-colors ${currentPage >= totalPages ? 'opacity-40 pointer-events-none' : 'hover:text-[#ff5a1f]'}`}
+            className={`${styles.link2} ${currentPage >= totalPages ? styles.linkActive : styles.linkDefault}`}
           >
             Вперед
           </Link>

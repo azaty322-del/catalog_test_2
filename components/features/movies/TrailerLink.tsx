@@ -5,6 +5,7 @@ import { useState } from 'react';
 import { Modal } from '@/components/ui/Modal';
 import { useI18n } from '@/providers/I18nProvider';
 import type { Trailer } from '@/types/catalog';
+import styles from './TrailerLink.module.css';
 
 /**
  * Трейлеры лежат на разных хостингах: YouTube, Rutube и VK встраиваются в iframe,
@@ -46,7 +47,7 @@ export function TrailerLink({ title, trailer }: { title: string; trailer: Traile
         href={trailer.url}
         target="_blank"
         rel="noopener noreferrer"
-        className="mt-3 inline-flex items-center gap-2 text-body-sm font-medium text-primary underline underline-offset-4 transition-colors hover:text-primary-hover"
+        className={styles.link}
       >
         <ExternalLink size={16} />
         {t('film.openTrailer')}
@@ -59,19 +60,19 @@ export function TrailerLink({ title, trailer }: { title: string; trailer: Traile
       <button
         type="button"
         onClick={() => setOpen(true)}
-        className="mt-3 inline-flex items-center gap-2 text-body-sm font-medium text-primary underline underline-offset-4 transition-colors hover:text-primary-hover"
+        className={styles.link}
       >
         <PlayCircle size={17} />
         {t('film.watchTrailer')}
       </button>
 
-      <Modal open={open} onClose={() => setOpen(false)} title={title} widthClassName="max-w-3xl" closeLabel={t('common.close')}>
+      <Modal open={open} onClose={() => setOpen(false)} title={title} widthClassName={styles.modal} closeLabel={t('common.close')}>
         <iframe
           src={embedUrl}
           title={title}
           allow="accelerometer; autoplay; clipboard-write; encrypted-media; picture-in-picture"
           allowFullScreen
-          className="aspect-video w-full rounded-control border-0 bg-ink"
+          className={styles.iframe}
         />
       </Modal>
     </>

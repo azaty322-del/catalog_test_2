@@ -7,6 +7,7 @@ import { Movie } from '@/types/catalog';
 import { Locale } from '@/lib/i18n';
 import { formatCardMeta } from '@/lib/format';
 import { useI18n } from '@/providers/I18nProvider';
+import styles from './MovieCard.module.css';
 
 export interface MovieCardProps {
   movie: Movie;
@@ -32,30 +33,30 @@ export function MovieCard({ movie, locale: propLocale, priority: _priority }: Mo
   return (
     <Link
       href={`/${locale}/film/${movie.slug}`}
-      className="group flex flex-col transition-transform hover:-translate-y-1"
+      className={styles.link + " " + styles.group}
     >
       {/* 16:9 Превью с закругленными углами */}
-      <div className="relative aspect-video w-full overflow-hidden rounded-2xl bg-slate-100 shadow-sm border border-slate-100">
+      <div className={styles.content}>
         {movie.poster && movie.poster !== '/placeholder.png' ? (
           <img
             src={movie.poster}
             alt={title}
-            className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
+            className={styles.image}
           />
         ) : (
-          <div className="flex h-full w-full items-center justify-center text-slate-400">
+          <div className={styles.groupLayout}>
             <Film size={40} />
           </div>
         )}
       </div>
 
       {/* Название и мета-информация с увеличенным кеглем */}
-      <div className="mt-3">
-        <h3 className="font-bold text-slate-900 text-base leading-snug line-clamp-1 group-hover:text-[#ff5a1f] transition-colors">
+      <div className={styles.content2}>
+        <h3 className={styles.heading}>
           {title}
         </h3>
         {meta && (
-          <p className="mt-1 text-sm text-slate-500 line-clamp-1">
+          <p className={styles.description}>
             {meta}
           </p>
         )}

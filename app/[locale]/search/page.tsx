@@ -5,6 +5,7 @@ import { findMovies, getFilterValues } from '@/lib/catalog';
 import { parseFilters } from '@/lib/filters';
 import { getTranslator } from '@/lib/i18n';
 import type { Locale } from '@/types/catalog';
+import styles from './SearchPage.module.css';
 
 interface PageProps {
   params: { locale: Locale };
@@ -27,10 +28,10 @@ export default async function SearchPage({ params, searchParams }: PageProps) {
   ]);
 
   return (
-    <div className="container-page py-9">
-      <h1 className="text-h1">{t('catalog.searchResults')}</h1>
+    <div className={styles.container}>
+      <h1 className={styles.title}>{t('catalog.searchResults')}</h1>
 
-      <div className="mt-6">
+      <div className={styles.content}>
         <Suspense fallback={null}>
           <CatalogView result={result} filterValues={filterValues} />
         </Suspense>

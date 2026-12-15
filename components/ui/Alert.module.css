@@ -1,0 +1,46 @@
+.icon {
+  margin-top: 0.125rem;
+  flex-shrink: 0;
+}
+
+.description2 {
+  margin-top: 0.125rem;
+  font-size: 16px;
+  line-height: 24px;
+  color: var(--color-ink-muted);
+}
+
+.groupLayout {
+  display: flex;
+  gap: 0.75rem;
+  border-radius: 8px;
+  border-width: 1px;
+  padding-left: 1rem;
+  padding-right: 1rem;
+  padding-top: 0.75rem;
+  padding-bottom: 0.75rem;
+}
+
+.itemActive {
+  border-color: rgb(220 38 38 / 0.3);
+  background-color: rgb(220 38 38 / 0.05);
+}
+
+.itemDefault {
+  border-color: rgb(22 163 74 / 0.3);
+  background-color: rgb(22 163 74 / 0.05);
+}
+
+.description {
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 600;
+}
+
+.iconActive {
+  color: var(--color-danger);
+}
+
+.iconDefault {
+  color: var(--color-success);
+}
