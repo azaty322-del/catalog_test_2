@@ -1,23 +1,19 @@
 'use client';
 
 import { LayoutDashboard, LogOut } from 'lucide-react';
-import Image from 'next/image';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useState } from 'react';
 import { OrdersTable } from './OrdersTable';
-import { Button, ButtonLink } from '@/components/ui/Button';
-import { EmptyState } from '@/components/ui/EmptyState';
+import { FavoritesView } from './FavoritesView';
+import { Button } from '@/components/ui/Button';
 import { Input } from '@/components/ui/Input';
 import { Toggle } from '@/components/ui/Toggle';
 import { ACCOUNT_TABS, routes } from '@/constants';
 import type { AccountTabId } from '@/constants';
-import { formatCardMeta } from '@/lib/format';
 import { cn } from '@/lib/utils';
 import { useAuth } from '@/providers/AuthProvider';
-import { useCart } from '@/providers/CartProvider';
 import { useI18n } from '@/providers/I18nProvider';
-import { resolveText } from '@/types/catalog';
 import styles from './AccountView.module.css';
 import { Col, Row } from '@/components/shared/Grid';
 
@@ -25,7 +21,6 @@ export function AccountView() {
   const router = useRouter();
   const { t, locale } = useI18n();
   const { user, isAdmin, logout, updateProfile } = useAuth();
-  const { items: favorites, remove } = useCart();
 
   const [tab, setTab] = useState<AccountTabId>('profile');
   const [saved, setSaved] = useState(false);
@@ -113,49 +108,7 @@ export function AccountView() {
 
           {tab === 'orders' && <OrdersTable />}
 
-          {tab === 'favorites' && (
-            <section className={styles.section}>
-              <h1 className={styles.title}>{t('account.favorites')}</h1>
-
-              {favorites.length === 0 ? (
-                <div className={styles.content3}>
-                  <EmptyState
-                    title={t('account.favoritesEmpty')}
-                    description={t('account.favoritesEmptyText')}
-                    action={
-                      <ButtonLink href={routes.home(locale)} size="medium">
-                        {t('catalog.toCatalog')}
-                      </ButtonLink>
-                    }
-                  />
-                </div>
-              ) : (
-                <ul className={styles.list}>
-                  {favorites.map((movie) => (
-                    <li key={movie.id} className={styles.listItem}>
-                      <Link
-                        href={routes.film(locale, movie.slug)}
-                        className={styles.link2}
-                      >
-                        <Image src={movie.poster} alt={resolveText(movie.title, locale)} fill sizes="96px" className={styles.image} />
-                      </Link>
-
-                      <div className={styles.content4}>
-                        <Link href={routes.film(locale, movie.slug)} className={styles.link3}>
-                          {resolveText(movie.title, locale)}
-                        </Link>
-                        <p className={styles.description}>{formatCardMeta(movie, locale)}</p>
-                      </div>
-
-                      <Button variant="ghost" size="small" onClick={() => remove(movie.id)}>
-                        {t('cart.remove')}
-                      </Button>
-                    </li>
-                  ))}
-                </ul>
-              )}
-            </section>
-          )}
+          {tab === 'favorites' && <FavoritesView key={user.id} />}
 
           {tab === 'settings' && (
             <section className={styles.section}>

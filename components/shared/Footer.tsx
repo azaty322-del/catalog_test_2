@@ -62,7 +62,6 @@ export function Footer({ locale }: { locale: Locale }) {
         {/* Нижняя строчка */}
         <div className={styles.groupLayout2}>
           <p>© 2026 {siteTitle}. {t('footer.rights')}</p>
-          <p>{t('footer.city')}</p>
         </div>
       </div>
     </footer>

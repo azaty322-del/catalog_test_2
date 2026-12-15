@@ -5,14 +5,13 @@ import { ArrowLeft, Film } from 'lucide-react';
 import { isLocale, getTranslator, Locale } from '@/lib/i18n';
 import { getMovieBySlug, getRelatedMovies } from '@/lib/catalog';
 import {
-  formatAuthor,
   formatRange,
-  formatRightsPeriod,
   formatYears,
   translateCountry,
   translateLanguage,
 } from '@/lib/format';
 import { AddToCartButton } from '@/components/features/movies/AddToCartButton';
+import { AddToFavoritesButton } from '@/components/features/movies/AddToFavoritesButton';
 import { StillsGallery } from '@/components/features/movies/StillsGallery';
 import { MovieCard } from '@/components/features/movies/MovieCard';
 import { TrailerLink } from '@/components/features/movies/TrailerLink';
@@ -97,10 +96,8 @@ export default async function FilmPage({ params }: FilmPageProps) {
     { label: t('film.quality', 'Качество'), value: quality },
     { label: t('film.country', 'Страна'), value: country },
     { label: t('film.language', 'Язык'), value: language },
-    { label: t('film.author', 'Автор / Студия'), value: formatAuthor((movie as any).author || 'UTV Media', locale) },
     { label: t('film.ageRating', 'Возрастной рейтинг'), value: movie.ageRating },
     { label: t('film.year', 'Год'), value: (movie as any).yearRange || formatYears(movie) },
-    ...(movie.rightsPeriod ? [{ label: t('film.rightsPeriod', 'Срок прав'), value: formatRightsPeriod(movie.rightsPeriod, locale) }] : []),
     // Длинная подпись не помещается в половину ширины — строка идёт последней и на всю ширину
     { label: t('film.territory', 'Территория распространения'), value: territory, wide: true },
   ].filter((item) => item.value != null && String(item.value).trim() !== '');
@@ -195,9 +192,9 @@ export default async function FilmPage({ params }: FilmPageProps) {
             )}
           </div>
 
-          {/* Кнопка добавления в корзину */}
-          <div className={styles.content3}>
+          <div className={styles.actions}>
             <AddToCartButton movie={movie} />
+            <AddToFavoritesButton key={movie.id} movieId={movie.id} />
           </div>
         </Col>
       </Row>

@@ -51,8 +51,11 @@ function fromDb(m: DbMovie): Movie {
   } as unknown as Movie;
 }
 
-export async function getAllMovies(): Promise<Movie[]> {
-  const rows = await prisma.movie.findMany({ orderBy: { createdAt: 'asc' } });
+// Дополнительная сортировка по id сохраняет порядок страниц при одинаковой дате добавления.
+export async function getAllMovies (order: 'asc' | 'desc' = 'asc'): Promise<Movie[]> {
+  const rows = await prisma.movie.findMany({
+    orderBy: [{ createdAt: order }, { id: order }],
+  });
   return rows.map(fromDb);
 }
 
@@ -116,7 +119,7 @@ export async function findMovies({
   if (category) combinedFilters.category = category;
   if (search) combinedFilters.q = search;
 
-  const all = await getAllMovies();
+  const all = await getAllMovies(combinedFilters.sort === 'newest' ? 'desc' : 'asc');
 
   const filtered = filterMovies(all, combinedFilters);
   const total = filtered.length;

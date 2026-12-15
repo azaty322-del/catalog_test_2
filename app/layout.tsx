@@ -1,6 +1,7 @@
 import React from 'react';
 import type { Metadata } from 'next';
 import { Container } from '@/components/shared/Grid';
+import { StartupSplash } from '@/components/shared/StartupSplash';
 import 'bootstrap/dist/css/bootstrap.min.css';
 import './globals.css';
 import styles from './AppLayout.module.css';
@@ -18,6 +19,7 @@ export default function RootLayout({
   return (
     <html lang="ru" suppressHydrationWarning>
       <body className={styles.body}>
+        <StartupSplash />
         <Container fluid className={styles.root}>
           {children}
         </Container>

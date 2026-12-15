@@ -33,7 +33,7 @@
   font-weight: 700;
   line-height: 1;
   letter-spacing: -0.025em;
-  color: rgb(15 23 42);
+  color: var(--color-ink);
 }
 
 .group:hover .image {

@@ -17,6 +17,7 @@ export const routes = {
   login: (locale: Locale) => `/${locale}/login`,
   register: (locale: Locale) => `/${locale}/register`,
   account: (locale: Locale) => `/${locale}/account`,
+  sharedFavorites: (locale: Locale, token: string) => `/${locale}/favorites/${token}`,
   admin: (locale: Locale) => `/${locale}/admin`,
   forbidden: (locale: Locale) => `/${locale}/403`,
   privacy: (locale: Locale) => `/politic/БИС_Политика_2025.pdf`,

@@ -23,6 +23,7 @@ export function Header({ locale, categories }: HeaderProps) {
 
   const currentCategory = searchParams.get('category') || '';
   const currentQuery = searchParams.get('q') || '';
+  const isNewest = pathname === `/${locale}` && searchParams.get('sort') === 'newest';
 
   const [searchQuery, setSearchQuery] = useState(currentQuery);
   const [isMoreOpen, setIsMoreOpen] = useState(false);
@@ -73,6 +74,14 @@ export function Header({ locale, categories }: HeaderProps) {
               alt="UTV"
               className={styles.image}
             />
+          </Link>
+
+          <Link
+            href={`/${locale}?sort=newest`}
+            className={styles.newestLink}
+            aria-current={isNewest ? 'page' : undefined}
+          >
+            {locale === 'en' ? 'New' : 'Новое'}
           </Link>
 
           <nav className={styles.navigation}>

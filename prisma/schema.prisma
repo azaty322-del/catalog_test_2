@@ -43,10 +43,35 @@ model Movie {
   views                Int      @default(0)
   createdAt            DateTime @default(now())
   updatedAt            DateTime @updatedAt
+  favorites            Favorite[]
 
   @@index([categorySlug])
   @@index([catalogId])
   @@index([status])
+}
+
+model FavoriteGroup {
+  id         String     @id @default(cuid())
+  ownerId    String
+  name       String     @db.VarChar(80)
+  shareToken String?    @unique @db.Uuid
+  createdAt  DateTime   @default(now())
+  favorites  Favorite[]
+
+  @@unique([ownerId, name])
+}
+
+model Favorite {
+  ownerId   String
+  movieId   String
+  movie     Movie          @relation(fields: [movieId], references: [id], onDelete: Cascade)
+  groupId   String?
+  group     FavoriteGroup? @relation(fields: [groupId], references: [id], onDelete: SetNull)
+  createdAt DateTime       @default(now())
+
+  @@id([ownerId, movieId])
+  @@index([movieId])
+  @@index([groupId])
 }
 
 // ==============================================================================

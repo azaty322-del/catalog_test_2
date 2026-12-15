@@ -1,0 +1,137 @@
+.panel {
+  display: grid;
+  gap: 1.25rem;
+  padding: clamp(1rem, 3vw, 1.5rem);
+  border: 1px solid var(--color-line);
+  border-radius: 12px;
+  background: #fff;
+}
+
+.panel h1 {
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+
+.createForm,
+.groupHeader,
+.titleRow,
+.titleLink,
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.createForm {
+  align-items: flex-end;
+}
+
+.createForm label {
+  display: grid;
+  gap: 0.3rem;
+  flex: 1 1 12rem;
+  max-width: 24rem;
+}
+
+.createForm input,
+.actions select,
+.share input {
+  min-width: 0;
+  padding: 0.4rem 0.55rem;
+  border: 1px solid var(--color-line);
+  border-radius: 8px;
+  background: #fff;
+}
+
+.createForm input,
+.share input {
+  width: 100%;
+}
+
+.groups,
+.empty,
+.share {
+  display: grid;
+  justify-items: start;
+  gap: 0.75rem;
+}
+
+.groups {
+  justify-items: stretch;
+}
+
+.group {
+  min-width: 0;
+  padding: 0.8rem;
+  border: 1px solid var(--color-line);
+  border-radius: 10px;
+}
+
+.group[data-drop-target="true"] {
+  border-color: var(--color-primary);
+  border-style: dashed;
+}
+
+.groupHeader {
+  justify-content: space-between;
+}
+
+.groupHeader h2 {
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.titleRow {
+  padding: 0.7rem 0 0;
+}
+
+.titleRow + .titleRow {
+  margin-top: 0.7rem;
+  border-top: 1px solid var(--color-line);
+}
+
+.titleLink {
+  flex: 1 1 12rem;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.titleLink img {
+  width: 3.8rem;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: 6px;
+}
+
+.titleLink:hover {
+  text-decoration: underline;
+}
+
+.handle {
+  padding: 0.3rem;
+  color: var(--color-ink-muted);
+}
+
+.handle[draggable="true"] {
+  cursor: grab;
+}
+
+.actions {
+  gap: 0.25rem;
+}
+
+.actions select {
+  max-width: 11rem;
+  font-size: 0.8rem;
+}
+
+.dropHint {
+  margin-top: 0.4rem;
+  color: var(--color-ink-muted);
+  font-size: 0.85rem;
+}
+
+.error {
+  color: var(--color-danger);
+}

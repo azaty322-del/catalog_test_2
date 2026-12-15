@@ -8,6 +8,7 @@ Frontend каталога документального и научно-поп�
 
 ```bash
 npm install
+npm run prisma:push # применяет схему к PostgreSQL из DATABASE_URL
 npm run dev
 ```
 
@@ -66,7 +67,7 @@ lib/catalog.ts       сервисный слой доступа к данным
 lib/filters.ts       конфигурация фильтров и разбор URL
 lib/auth/            авторизация, сессии в HttpOnly-cookie
 lib/excel.ts         импорт и экспорт Excel
-middleware.ts        запись в /api — только ADMIN
+middleware.ts        проверка доступа к административным маршрутам API
 i18n/                словари интерфейса ru/en
 prisma/              схема БД
 scripts/seed.js      начальные настройки
@@ -74,8 +75,9 @@ scripts/seed.js      начальные настройки
 
 ## Данные и доступ
 
-Единственный источник данных — PostgreSQL (`DATABASE_URL`): каталог, заказы,
-пользователи, настройки и журнал аудита. Доступ к каталогу — через `lib/catalog.ts`.
+Каталог, заказы, пользователи, избранное, настройки и журнал аудита хранятся
+в PostgreSQL (`DATABASE_URL`). Корзина сохраняется в браузере после выхода из аккаунта.
+Доступ к каталогу — через `lib/catalog.ts`.
 
 Администратор задаётся в `.env`: `ADMIN_EMAIL` и `ADMIN_PASSWORD`. Имя и должность
 подтягиваются из записи в таблице `User` с тем же email, если она есть.

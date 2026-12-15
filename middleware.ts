@@ -6,6 +6,7 @@ const WRITE_METHODS = ['POST', 'PUT', 'PATCH', 'DELETE'];
 // Публичные запросы — всё остальное в /api требует ADMIN
 function isPublic(method: string, pathname: string): boolean {
   if (pathname.startsWith('/api/auth/')) return true; // вход, регистрация, выход, me
+  if (pathname === '/api/favorites') return true; // Маршрут сам проверяет сессию и владельца.
   if (pathname === '/api/orders' && method === 'POST') return true; // клиент оформляет заявку
   if (method === 'GET' || method === 'HEAD') {
     // Чтение заказов, настроек (там токен Telegram) и админских данных — только админу

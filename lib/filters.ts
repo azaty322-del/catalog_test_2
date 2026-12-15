@@ -148,20 +148,14 @@ export function filterMovies(movies: Movie[], filters: CatalogFilterParams): Mov
       }
     }
 
-    // 5. Возрастной рейтинг
-    if (filters.age && typeof filters.age === 'string') {
-      const age = String(movie.ageRating || '').trim();
-      if (age !== filters.age.trim()) return false;
-    }
-
-    // 6. Страна
+    // 5. Страна
     if (filters.country && typeof filters.country === 'string') {
       const target = filters.country.toLowerCase().trim();
       const countries = getMovieCountries(movie);
       if (!countries.some((c) => c.includes(target))) return false;
     }
 
-    // 7. Общий хрон (duration)
+    // 6. Общий хрон (duration)
     if (filters.duration && typeof filters.duration === 'string') {
       const dur = parseDurationMinutes(movie.duration || movie.totalDuration);
       if (filters.duration === '0-30' && (dur <= 0 || dur > 30)) return false;
@@ -170,7 +164,7 @@ export function filterMovies(movies: Movie[], filters: CatalogFilterParams): Mov
       if (filters.duration === '120+' && dur <= 120) return false;
     }
 
-    // 8. Хрон серии (episodeDuration)
+    // 7. Хрон серии (episodeDuration)
     if (filters.episodeDuration && typeof filters.episodeDuration === 'string') {
       const epDur = parseDurationMinutes(movie.episodeDuration || movie.duration);
       if (filters.episodeDuration === '0-15' && (epDur <= 0 || epDur > 15)) return false;

@@ -1,0 +1,69 @@
+.overlay {
+  --frame-inset: clamp(0.75rem, 4.1667vmin, 1.5rem);
+
+  position: fixed;
+  inset: 0;
+  z-index: 1100;
+  display: grid;
+  place-items: center;
+  padding: calc(var(--frame-inset) + 1rem);
+  overflow: hidden;
+  pointer-events: none;
+  background-color: #fbfaf8;
+  color: var(--color-ink);
+}
+
+.frame {
+  position: absolute;
+  inset: var(--frame-inset);
+  border: 1px solid var(--color-header-divider);
+  border-radius: calc((100vmin - var(--frame-inset) * 2) * 0.07);
+}
+
+.content {
+  display: grid;
+  justify-items: center;
+  text-align: center;
+  font-family: 'Helvetica Neue', system-ui, sans-serif;
+  font-weight: 300;
+}
+
+.logo {
+  position: relative;
+  width: min(clamp(10rem, 24.1667vw, 18rem), 48vh);
+  aspect-ratio: 820 / 433;
+}
+
+.logo img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+}
+
+.mark {
+  clip-path: inset(0 0 25%);
+  transform-origin: 50% 33.37%;
+  will-change: transform, opacity;
+}
+
+.message {
+  margin-top: clamp(0.75rem, 4.63vh, 1.75rem);
+  font-size: clamp(0.9rem, 1.75vw, 1.2rem);
+  line-height: 1.37;
+}
+
+.message span {
+  display: block;
+}
+
+.tagline {
+  margin-top: 0.72rem;
+  color: #56524e;
+  font-size: clamp(0.75rem, 1.385vw, 1rem);
+}
+
+@media (prefers-reduced-motion: reduce), (scripting: none) {
+  .overlay {
+    display: none;
+  }
+}

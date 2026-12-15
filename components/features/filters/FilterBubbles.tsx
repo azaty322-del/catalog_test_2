@@ -96,18 +96,6 @@ const FILTER_CONFIG: {
       { label: '2020 и ранее', value: '2020-' },
     ],
   },
-  {
-    id: 'age',
-    nameRu: 'Возраст',
-    nameEn: 'Age rating',
-    options: [
-      { label: '0+', value: '0+' },
-      { label: '6+', value: '6+' },
-      { label: '12+', value: '12+' },
-      { label: '16+', value: '16+' },
-      { label: '18+', value: '18+' },
-    ],
-  },
 ];
 
 export function FilterBubbles({ locale: propLocale, values: _values, total: _total }: FilterBubblesProps) {

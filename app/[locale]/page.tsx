@@ -2,7 +2,7 @@ import React from 'react';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { isLocale, Locale } from '@/lib/i18n';
-import { findMovies, getCategories, CATEGORY_MAP } from '@/lib/catalog';
+import { findMovies, CATEGORY_MAP } from '@/lib/catalog';
 import { MovieGrid } from '@/components/features/movies/MovieGrid';
 import { FilterBubbles } from '@/components/features/filters/FilterBubbles';
 import styles from './LocalePage.module.css';
@@ -37,6 +37,7 @@ export default async function HomePage({ params, searchParams }: PageProps) {
   const currentSearchParams = searchParams || {};
   const query = typeof currentSearchParams.q === 'string' ? currentSearchParams.q.trim() : '';
   const categorySlug = typeof currentSearchParams.category === 'string' ? currentSearchParams.category : '';
+  const isNewest = currentSearchParams.sort === 'newest';
   const currentPage = Number(currentSearchParams.page) || 1;
 
   const { items: movies, total, totalPages } = await findMovies({
@@ -54,6 +55,8 @@ export default async function HomePage({ params, searchParams }: PageProps) {
       <h1 className={styles.title}>
         {query
           ? `Найдено ${pluralizeTitles(total, locale)} по запросу «${query}»`
+          : isNewest
+          ? (locale === 'en' ? 'Recently added' : 'Недавно добавленное')
           : activeCategoryTitle
           ? `${activeCategoryTitle} — найдено ${pluralizeTitles(total, locale)}`
           : `Найдено ${pluralizeTitles(total, locale)}`}

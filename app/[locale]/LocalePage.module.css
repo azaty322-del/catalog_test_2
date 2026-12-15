@@ -92,7 +92,7 @@
   line-height: 2rem;
   font-weight: 700;
   letter-spacing: -0.025em;
-  color: rgb(15 23 42);
+  color: var(--color-ink);
 }
 
 .description {

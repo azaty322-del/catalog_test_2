@@ -188,7 +188,7 @@
   font-size: 1rem;
   line-height: 1.5rem;
   font-weight: 700;
-  color: rgb(15 23 42);
+  color: var(--color-ink);
 }
 
 .heading {
@@ -199,7 +199,7 @@
   font-size: 0.875rem;
   line-height: 1.25rem;
   font-weight: 700;
-  color: rgb(15 23 42);
+  color: var(--color-ink);
 }
 
 .button3 {
@@ -317,7 +317,7 @@
   font-size: 0.875rem;
   line-height: 1.25rem;
   font-weight: 700;
-  color: rgb(15 23 42);
+  color: var(--color-ink);
 }
 
 .link2 {
@@ -593,7 +593,7 @@
   padding-bottom: 1rem;
   padding-left: 1.5rem;
   font-weight: 700;
-  color: rgb(15 23 42);
+  color: var(--color-ink);
 }
 
 .groupLayout16 {
@@ -696,7 +696,7 @@
   font-size: 1.25rem;
   line-height: 1.75rem;
   font-weight: 700;
-  color: rgb(15 23 42);
+  color: var(--color-ink);
 }
 
 .button16 {
@@ -777,7 +777,7 @@
   font-size: 0.875rem;
   line-height: 1.25rem;
   font-weight: 700;
-  color: rgb(15 23 42);
+  color: var(--color-ink);
 }
 
 .groupLayout28 {
@@ -1220,7 +1220,7 @@
   font-size: 0.75rem;
   line-height: 1rem;
   font-weight: 700;
-  color: rgb(15 23 42);
+  color: var(--color-ink);
   transition-property: color, background-color, border-color, text-decoration-color, fill, stroke;
   transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
   transition-duration: 150ms;
@@ -1233,7 +1233,7 @@
   font-size: 0.75rem;
   line-height: 1rem;
   font-weight: 700;
-  color: rgb(15 23 42);
+  color: var(--color-ink);
 }
 
 .truncated3 {
@@ -1270,7 +1270,7 @@
   padding-right: 0.5rem;
   padding-top: 0.25rem;
   padding-bottom: 0.25rem;
-  color: rgb(15 23 42);
+  color: var(--color-ink);
   box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.05);
 }
 
@@ -1719,35 +1719,35 @@
   font-size: 1rem;
   line-height: 1.5rem;
   font-weight: 700;
-  color: rgb(15 23 42);
+  color: var(--color-ink);
 }
 
 .sectionTitle3 {
   font-size: 1.125rem;
   line-height: 1.75rem;
   font-weight: 700;
-  color: rgb(15 23 42);
+  color: var(--color-ink);
 }
 
 .emphasis3 {
   font-size: 0.875rem;
   line-height: 1.25rem;
   font-weight: 600;
-  color: rgb(15 23 42);
+  color: var(--color-ink);
 }
 
 .emphasis7 {
   font-size: 0.875rem;
   line-height: 1.25rem;
   font-weight: 700;
-  color: rgb(15 23 42);
+  color: var(--color-ink);
 }
 
 .title {
   font-size: 1.25rem;
   line-height: 1.75rem;
   font-weight: 700;
-  color: rgb(15 23 42);
+  color: var(--color-ink);
 }
 
 .content3 {
@@ -1769,7 +1769,7 @@
   font-size: 0.75rem;
   line-height: 1rem;
   font-weight: 700;
-  color: rgb(15 23 42);
+  color: var(--color-ink);
 }
 
 .content16 {
@@ -1794,7 +1794,7 @@
 
 .emphasis10 {
   font-weight: 600;
-  color: rgb(15 23 42);
+  color: var(--color-ink);
 }
 
 .iconActive,
